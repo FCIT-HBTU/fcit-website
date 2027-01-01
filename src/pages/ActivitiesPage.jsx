@@ -1,9 +1,9 @@
 import React, { useState } from 'react';
-import Breadcrumbs from '../components/Breadcrumbs';
-import SectionLabel from '../components/SectionLabel';
-import Stamp from '../textures/Stamp';
-import PrintRegistrationMarks from '../textures/PrintRegistrationMarks';
-import HalftonePattern from '../textures/HalftonePattern';
+import Breadcrumbs from '../components/common/Breadcrumbs';
+import SectionLabel from '../components/common/SectionLabel';
+import Stamp from '../components/textures/Stamp';
+import PrintRegistrationMarks from '../components/textures/PrintRegistrationMarks';
+import HalftonePattern from '../components/textures/HalftonePattern';
 import { activities } from '../data/activitiesData';
 
 export function ActivitiesPage() {
@@ -60,7 +60,7 @@ export function ActivitiesPage() {
                   border: isSelected ? '1px solid var(--color-crimson-red)' : '1px solid var(--border-light)',
                   backgroundColor: isSelected ? 'var(--color-crimson-red)' : 'var(--color-warm-ivory)',
                   color: isSelected ? 'var(--color-warm-ivory)' : 'var(--color-carbon-black)',
-                  cursor: 'pointer',
+                  cursor: 'var(--cursor-pointer)',
                   transition: 'all 0.2s ease',
                   fontWeight: isSelected ? 600 : 400,
                 }}

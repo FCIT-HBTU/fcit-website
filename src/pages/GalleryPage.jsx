@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
-import Breadcrumbs from '../components/Breadcrumbs';
-import SectionLabel from '../components/SectionLabel';
-import PrintRegistrationMarks from '../textures/PrintRegistrationMarks';
-import HalftonePattern from '../textures/HalftonePattern';
+import Breadcrumbs from '../components/common/Breadcrumbs';
+import SectionLabel from '../components/common/SectionLabel';
+import PrintRegistrationMarks from '../components/textures/PrintRegistrationMarks';
+import HalftonePattern from '../components/textures/HalftonePattern';
 import { useLightbox } from '../layouts/RootLayout';
 import { galleryItems } from '../data/galleryData';
 
@@ -68,7 +68,7 @@ export function GalleryPage() {
                   border: isSelected ? '1px solid var(--color-crimson-red)' : '1px solid var(--border-light)',
                   backgroundColor: isSelected ? 'var(--color-crimson-red)' : 'var(--color-warm-ivory)',
                   color: isSelected ? 'var(--color-warm-ivory)' : 'var(--color-carbon-black)',
-                  cursor: 'pointer',
+                  cursor: 'var(--cursor-pointer)',
                   fontWeight: isSelected ? 600 : 400,
                   transition: 'all 0.2s ease',
                 }}
@@ -98,7 +98,7 @@ export function GalleryPage() {
                   minHeight: '320px',
                   position: 'relative',
                   overflow: 'hidden',
-                  cursor: 'pointer',
+                  cursor: 'var(--cursor-pointer)',
                   backgroundColor: 'var(--color-warm-ivory)',
                   border: '1px solid var(--border-medium)',
                   display: 'flex',

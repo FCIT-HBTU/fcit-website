@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
-import Breadcrumbs from '../components/Breadcrumbs';
-import SectionLabel from '../components/SectionLabel';
-import ProjectCard from '../components/ProjectCard';
+import Breadcrumbs from '../components/common/Breadcrumbs';
+import SectionLabel from '../components/common/SectionLabel';
+import ProjectCard from '../components/cards/ProjectCard';
 import { projects } from '../data/projectsData';
 
 export function ProjectsPage() {
@@ -64,7 +64,7 @@ export function ProjectsPage() {
                   border: isSelected ? '1px solid var(--color-primary-crimson)' : '1px solid var(--border-light)',
                   backgroundColor: isSelected ? 'var(--color-primary-crimson)' : 'var(--color-warm-ivory)',
                   color: isSelected ? 'var(--color-warm-ivory)' : 'var(--color-ink-dark)',
-                  cursor: 'pointer',
+                  cursor: 'var(--cursor-pointer)',
                   fontWeight: 600,
                   transition: 'all 0.2s ease',
                 }}

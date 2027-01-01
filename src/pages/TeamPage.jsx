@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
-import '../styles/teamCinematic.css';
+import '../styles/pages/teamCinematic.css';
 import MemberProfileModal from '../components/team/MemberProfileModal';
 import TeamMemberCard from '../components/team/TeamMemberCard';
 import {

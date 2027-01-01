@@ -22,7 +22,7 @@
 .nav-dropdown-trigger {
   background: none;
   border: none;
-  cursor: pointer;
+  cursor: var(--cursor-pointer);
   display: inline-flex;
   align-items: center;
   gap: 5px;
@@ -337,7 +337,7 @@
   border: none;
   padding: 14px 0;
   text-align: left;
-  cursor: pointer;
+  cursor: var(--cursor-pointer);
   font-family: var(--font-editorial, 'Bodoni Moda', serif);
   font-size: 1.15rem;
   color: var(--color-carbon-black, #191B1F);

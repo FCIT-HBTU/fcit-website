@@ -1,9 +1,9 @@
 import React, { useState } from 'react';
-import Breadcrumbs from '../components/Breadcrumbs';
-import SectionLabel from '../components/SectionLabel';
-import Stamp from '../textures/Stamp';
-import PrintRegistrationMarks from '../textures/PrintRegistrationMarks';
-import HalftonePattern from '../textures/HalftonePattern';
+import Breadcrumbs from '../components/common/Breadcrumbs';
+import SectionLabel from '../components/common/SectionLabel';
+import Stamp from '../components/textures/Stamp';
+import PrintRegistrationMarks from '../components/textures/PrintRegistrationMarks';
+import HalftonePattern from '../components/textures/HalftonePattern';
 import { publications } from '../data/publicationsData';
 
 export function PublicationsPage() {
@@ -145,13 +145,13 @@ export function PublicationsPage() {
 
         {/* Reading Dialog Modal */}
         {selectedTract && (
-          <div className="modal-overlay" onClick={() => setSelectedTract(null)}>
-            <div className="lightbox-dialog paper-grain" onClick={(e) => e.stopPropagation()} style={{ maxWidth: '840px', maxHeight: '85vh', overflowY: 'auto' }}>
+          <div className="modal-overlay" role="presentation" onClick={() => setSelectedTract(null)}>
+            <div className="lightbox-dialog paper-grain" role="dialog" aria-modal="true" aria-label={selectedTract.title} onClick={(e) => e.stopPropagation()} style={{ maxWidth: '840px', maxHeight: '85vh', overflowY: 'auto' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '1px solid var(--border-medium)', paddingBottom: '12px', marginBottom: '20px' }}>
                 <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.75rem', color: 'var(--color-crimson-red)', letterSpacing: '0.14em' }}>
                   {selectedTract.issue} · {selectedTract.category}
                 </span>
-                <button type="button" onClick={() => setSelectedTract(null)} style={{ fontSize: '24px', cursor: 'pointer' }}>×</button>
+                <button type="button" aria-label="Close dialog" onClick={() => setSelectedTract(null)} style={{ fontSize: '24px', cursor: 'var(--cursor-pointer)' }}>×</button>
               </div>
 
               <h2 style={{ fontFamily: 'var(--font-serif)', fontSize: '2rem', fontWeight: 500, color: 'var(--color-carbon-black)', marginBottom: '8px' }}>

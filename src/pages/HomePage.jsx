@@ -2,14 +2,14 @@ import React, { useLayoutEffect, useRef, useState, useEffect } from 'react';
 import { gsap, ScrollTrigger } from '../animations/motion';
 
 // STRICT 6-SECTION MASTER HOMEPAGE ARCHITECTURE
-import AtmosphericHero from '../components/AtmosphericHero';
+import AtmosphericHero from '../components/home/AtmosphericHero';
 import HomeAnnouncementsStrip from '../components/home/HomeAnnouncementsStrip';
 import HomeAboutIntro from '../components/home/HomeAboutIntro';
 import HomeGuilds from '../components/home/HomeGuilds';
 import HomeFeaturedProjects from '../components/home/HomeFeaturedProjects';
 import HomeEventsMoments from '../components/home/HomeEventsMoments';
 
-import '../styles/homeRedesign.css';
+import '../styles/pages/homeRedesign.css';
 
 export function HomePage() {
   const containerRef = useRef(null);

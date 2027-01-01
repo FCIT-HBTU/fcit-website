@@ -1,11 +1,12 @@
 import React, { useState } from 'react';
+import { assetUrl } from '../../utils/assetUrl';
 
 const PIPELINE_STAGES = [
   {
     id: 'design',
     step: '01',
     name: 'DESIGN',
-    icon: '/assets/dev-guild/icons/bulb.svg',
+    icon: assetUrl('/assets/dev-guild/icons/bulb.svg'),
     tagline: 'First-Principles Problem Formulation',
     summary:
       'Before a single line of code is committed, student squads draft comprehensive RFCs (Request for Comments), define database entity boundaries, and identify concrete edge-case constraints.',
@@ -17,7 +18,7 @@ const PIPELINE_STAGES = [
     id: 'architect',
     step: '02',
     name: 'ARCHITECT',
-    icon: '/assets/dev-guild/icons/layers.svg',
+    icon: assetUrl('/assets/dev-guild/icons/layers.svg'),
     tagline: 'System Decoupling & Storage Topology',
     summary:
       'Selecting optimal storage paradigms, isolation boundaries, caching tiers, and asynchronous queues to guarantee idempotent execution under unexpected load spikes.',
@@ -29,7 +30,7 @@ const PIPELINE_STAGES = [
     id: 'build',
     step: '03',
     name: 'BUILD',
-    icon: '/assets/dev-guild/icons/code.svg',
+    icon: assetUrl('/assets/dev-guild/icons/code.svg'),
     tagline: 'Production Code & Peer Review Rigor',
     summary:
       'Writing strict TypeScript or Go code. Every pull request requires two approving reviews, 100% type safety, zero compile warnings, and automated unit test verification.',
@@ -41,7 +42,7 @@ const PIPELINE_STAGES = [
     id: 'deploy',
     step: '04',
     name: 'DEPLOY',
-    icon: '/assets/dev-guild/icons/rocket.svg',
+    icon: assetUrl('/assets/dev-guild/icons/rocket.svg'),
     tagline: 'Zero-Downtime Containerized Delivery',
     summary:
       'Deploying immutable OCI container images to departmental staging and production nodes behind reverse proxies with automated SSL certificate provisioning.',
@@ -53,7 +54,7 @@ const PIPELINE_STAGES = [
     id: 'scale',
     step: '05',
     name: 'SCALE',
-    icon: '/assets/dev-guild/icons/chart.svg',
+    icon: assetUrl('/assets/dev-guild/icons/chart.svg'),
     tagline: 'Observability, Profiling & Reliability',
     summary:
       'Monitoring live telemetry, memory heaps, database slow-query logs, and network saturation to proactively scale capacity as university demand expands.',

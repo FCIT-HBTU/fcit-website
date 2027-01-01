@@ -1,12 +1,13 @@
 import React, { useEffect, createContext, useContext, useState } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
-import Navbar from '../components/Navbar';
-import Footer from '../components/Footer';
-import TextureOverlay from '../textures/TextureOverlay';
-import ButterflyCursor from '../components/ButterflyCursor';
-import GalleryLightbox from '../components/GalleryLightbox';
-import useScrollProgress from '../animations/useScrollProgress';
-import useRevealObserver from '../animations/useRevealObserver';
+import Navbar from '../components/layout/Navbar';
+import Footer from '../components/layout/Footer';
+import TextureOverlay from '../components/textures/TextureOverlay';
+import QuillCursor from '../components/common/QuillCursor';
+import GalleryLightbox from '../components/common/GalleryLightbox';
+import RouteErrorBoundary from '../components/common/RouteErrorBoundary';
+import useScrollProgress from '../hooks/useScrollProgress';
+import useRevealObserver from '../hooks/useRevealObserver';
 
 export const LightboxContext = createContext({
   openLightbox: () => {},
@@ -51,7 +52,7 @@ export function RootLayout() {
     <LightboxContext.Provider value={{ openLightbox, closeLightbox }}>
       <div className="site-wrapper" style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
         <div className="scroll-progress-line" aria-hidden="true" />
-        <ButterflyCursor />
+        <QuillCursor />
         <TextureOverlay />
         <Navbar />
 
@@ -66,7 +67,9 @@ export function RootLayout() {
           }`}
           style={{ flexGrow: 1 }}
         >
-          <Outlet />
+          <RouteErrorBoundary resetKey={location.pathname}>
+            <Outlet />
+          </RouteErrorBoundary>
         </main>
 
         <Footer />
