@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
-import Breadcrumbs from '../components/Breadcrumbs';
-import SectionLabel from '../components/SectionLabel';
-import Stamp from '../textures/Stamp';
-import PrintRegistrationMarks from '../textures/PrintRegistrationMarks';
-import HalftonePattern from '../textures/HalftonePattern';
+import Breadcrumbs from '../components/common/Breadcrumbs';
+import SectionLabel from '../components/common/SectionLabel';
+import Stamp from '../components/textures/Stamp';
+import PrintRegistrationMarks from '../components/textures/PrintRegistrationMarks';
+import HalftonePattern from '../components/textures/HalftonePattern';
+import { assetUrl } from '../utils/assetUrl';
 
 export function ContactPage() {
   const [submitted, setSubmitted] = useState(false);
@@ -68,7 +69,7 @@ export function ContactPage() {
               </div>
               <div style={{ marginBottom: '18px', border: '1px solid var(--border-medium)', overflow: 'hidden' }}>
                 <img
-                  src="/images/cse-department-building.jpg"
+                  src={assetUrl('/images/cse-department-building.jpg')}
                   alt="Department of Computer Science & Engineering Building Facade, HBTU East Campus"
                   style={{ width: '100%', height: '190px', objectFit: 'cover', display: 'block' }}
                   loading="lazy"

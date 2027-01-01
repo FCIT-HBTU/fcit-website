@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
-import ImageWithFallback from '../ImageWithFallback';
+import ImageWithFallback from '../common/ImageWithFallback';
 import MemberSocialLinks from './MemberSocialLinks';
 
 export function MemberProfileModal({ member, onClose }) {

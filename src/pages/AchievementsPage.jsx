@@ -1,10 +1,10 @@
 import React from 'react';
-import Breadcrumbs from '../components/Breadcrumbs';
-import SectionLabel from '../components/SectionLabel';
-import CountUp from '../components/CountUp';
-import Stamp from '../textures/Stamp';
-import PrintRegistrationMarks from '../textures/PrintRegistrationMarks';
-import HalftonePattern from '../textures/HalftonePattern';
+import Breadcrumbs from '../components/common/Breadcrumbs';
+import SectionLabel from '../components/common/SectionLabel';
+import CountUp from '../components/common/CountUp';
+import Stamp from '../components/textures/Stamp';
+import PrintRegistrationMarks from '../components/textures/PrintRegistrationMarks';
+import HalftonePattern from '../components/textures/HalftonePattern';
 import { achievements } from '../data/achievementsData';
 
 export function AchievementsPage() {

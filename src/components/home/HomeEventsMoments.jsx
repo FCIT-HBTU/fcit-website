@@ -1,8 +1,9 @@
 import React, { useLayoutEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
-import SectionLabel from '../SectionLabel';
+import SectionLabel from '../common/SectionLabel';
 import { gsap, ScrollTrigger } from '../../animations/motion';
-import '../../styles/homeEventsMomentsAnimation.css';
+import { assetUrl } from '../../utils/assetUrl';
+import '../../styles/animations/homeEventsMomentsAnimation.css';
 
 export default function HomeEventsMoments() {
   const sectionRef = useRef(null);
@@ -144,21 +145,21 @@ export default function HomeEventsMoments() {
       id: 'm1',
       title: 'Systems & Kernel Practicum',
       caption: 'Hands-on debugging & assembly profiling in CSE departmental lab',
-      image: '/images/workshop-lab.svg',
+      image: assetUrl('/images/workshop-lab.svg'),
       tag: 'WORKSHOP',
     },
     {
       id: 'm2',
       title: 'Department of Computer Science & Engineering',
       caption: 'The institutional home and research facility of FCIT on HBTU East Campus',
-      image: '/images/cse-department-building.jpg',
+      image: assetUrl('/images/cse-department-building.jpg'),
       tag: 'CAMPUS',
     },
     {
       id: 'm3',
       title: 'Sprint Incubator Preview',
       caption: 'Visual identity and track preview for upcoming flagship hackathons',
-      image: '/images/hackathon-night.svg',
+      image: assetUrl('/images/hackathon-night.svg'),
       tag: 'FUTURE INITIATIVE',
     },
   ];

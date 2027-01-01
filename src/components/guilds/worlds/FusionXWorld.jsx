@@ -183,7 +183,7 @@ export default function FusionXWorld({ isInView = true }) {
             <g
               className="satellite-node"
               onClick={() => setActiveSatellite(ORBITAL_SATELLITES[0])}
-              style={{ cursor: 'pointer' }}
+              style={{ cursor: 'var(--cursor-pointer)' }}
             >
               <circle cx={sat1X} cy={sat1Y} r="9" fill="#FF5E5B" stroke="#FAF5EE" strokeWidth="1.5" />
               <circle cx={sat1X} cy={sat1Y} r="16" fill="none" stroke="#FF5E5B" strokeWidth="1" strokeDasharray="3 3" />
@@ -196,7 +196,7 @@ export default function FusionXWorld({ isInView = true }) {
             <g
               className="satellite-node"
               onClick={() => setActiveSatellite(ORBITAL_SATELLITES[1])}
-              style={{ cursor: 'pointer' }}
+              style={{ cursor: 'var(--cursor-pointer)' }}
             >
               <circle cx={sat2X} cy={sat2Y} r="8" fill="#FFAA00" stroke="#004E64" strokeWidth="1.5" />
               <text x={sat2X + 12} y={sat2Y + 4} className="sat-svg-label">
@@ -208,7 +208,7 @@ export default function FusionXWorld({ isInView = true }) {
             <g
               className="satellite-node"
               onClick={() => setActiveSatellite(ORBITAL_SATELLITES[2])}
-              style={{ cursor: 'pointer' }}
+              style={{ cursor: 'var(--cursor-pointer)' }}
             >
               <circle cx={sat3X} cy={sat3Y} r="6.5" fill="#FAF5EE" stroke="#FF5E5B" strokeWidth="1.5" />
               <text x={sat3X + 10} y={sat3Y + 4} className="sat-svg-label">

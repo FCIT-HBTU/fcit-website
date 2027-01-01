@@ -532,7 +532,7 @@
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--team-text-muted);
-  cursor: pointer;
+  cursor: var(--cursor-pointer);
   transition: color 0.25s ease;
 }
 
@@ -671,7 +671,7 @@
 .collective-card-item {
   position: relative;
   aspect-ratio: 3 / 4;
-  cursor: pointer;
+  cursor: var(--cursor-pointer);
   width: 100%;
 }
 
@@ -730,7 +730,7 @@
 
 .exec-member-card {
   position: relative;
-  cursor: pointer;
+  cursor: var(--cursor-pointer);
   aspect-ratio: 3 / 4;
   width: 100%;
 }
@@ -817,7 +817,7 @@
 .tech-member-card {
   position: relative;
   aspect-ratio: 3 / 3.9;
-  cursor: pointer;
+  cursor: var(--cursor-pointer);
 }
 
 .tech-member-card .card-caption {
@@ -924,7 +924,7 @@
 .nontech-member-card {
   position: relative;
   aspect-ratio: 3 / 3.9;
-  cursor: pointer;
+  cursor: var(--cursor-pointer);
 }
 
 .nontech-member-card .card-caption {
@@ -1198,7 +1198,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  cursor: pointer;
+  cursor: var(--cursor-pointer);
   font-size: 14px;
   transition: all 0.22s ease;
   z-index: 10;

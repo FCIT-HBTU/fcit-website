@@ -1,10 +1,8 @@
 import React, { useRef, useLayoutEffect } from 'react';
 import { Link } from 'react-router-dom';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import SectionLabel from '../SectionLabel';
-
-gsap.registerPlugin(ScrollTrigger);
+import { gsap, ScrollTrigger } from '../../animations/motion';
+import SectionLabel from '../common/SectionLabel';
+import { assetUrl } from '../../utils/assetUrl';
 
 export default function HomeAboutIntro() {
   const manifestoRef = useRef(null);
@@ -66,7 +64,7 @@ export default function HomeAboutIntro() {
             <div className="home-about-image-card">
               <div className="home-about-image-frame">
                 <img
-                  src="/images/cse-department-building.jpg"
+                  src={assetUrl('/images/cse-department-building.jpg')}
                   alt="Department of Computer Science & Engineering Building, Harcourt Butler Technical University, East Campus"
                   className="home-about-photo"
                   loading="lazy"

@@ -6,8 +6,8 @@
 @import './fonts.css';
 @import './tokens.css';
 @import './textures.css';
-@import './animations.css';
-@import './navbarEntrance.css';
+@import '../animations/animations.css';
+@import '../animations/navbarEntrance.css';
 
 /* 1. RESET & BASE */
 *, *::before, *::after {

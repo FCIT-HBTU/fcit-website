@@ -18,7 +18,7 @@
   padding: clamp(24px, 4vw, 48px);
   overflow: hidden;
   user-select: none;
-  cursor: default;
+  cursor: var(--cursor-default);
 }
 
 /* Atmospheric Sun Glow and Subtle Crimson Horizon */
@@ -132,7 +132,7 @@
   color: #292827;
   padding: 8px 18px;
   border-radius: 999px;
-  cursor: pointer;
+  cursor: var(--cursor-pointer);
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -285,7 +285,7 @@
   border: 1px solid #D6B33F;
   padding: 14px 34px;
   border-radius: 999px;
-  cursor: pointer;
+  cursor: var(--cursor-pointer);
   display: inline-flex;
   align-items: center;
   gap: 12px;

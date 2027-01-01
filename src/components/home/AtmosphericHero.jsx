@@ -1,8 +1,9 @@
 import React, { useLayoutEffect, useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
-import gsap from "gsap";
-import { isHeroIntroCompleted, setHeroIntroCompleted } from "../utils/introState";
-import "./atmospheric-hero.css";
+import { gsap } from "../../animations/motion";
+import { isHeroIntroCompleted, setHeroIntroCompleted } from "../../utils/introState";
+import { assetUrl } from "../../utils/assetUrl";
+import "../../styles/components/atmosphericHero.css";
 
 export default function AtmosphericHero() {
   const root = useRef(null);
@@ -202,7 +203,7 @@ export default function AtmosphericHero() {
         <img
           ref={logo}
           className="fcit-atmosphere__logo"
-          src="/images/fcit-logo-circle-512.png"
+          src={assetUrl('/images/fcit-logo-circle-512.png')}
           alt="FCIT emblem"
           width="76"
           height="76"

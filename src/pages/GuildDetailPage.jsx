@@ -8,10 +8,10 @@ import GuildLeadership from '../components/guilds/GuildLeadership';
 import GuildActivities from '../components/guilds/GuildActivities';
 import GuildProjects from '../components/guilds/GuildProjects';
 import GuildParticipation from '../components/guilds/GuildParticipation';
-import '../styles/guildStory.css';
-import '../styles/guildEnrichment.css';
-import '../styles/guildDetailPage.css';
-import '../styles/guildWorlds.css';
+import '../styles/pages/guildStory.css';
+import '../styles/pages/guildEnrichment.css';
+import '../styles/pages/guildDetailPage.css';
+import '../styles/pages/guildWorlds.css';
 
 const SLUG_TO_ID = {
   dev: 'devs-guild',
