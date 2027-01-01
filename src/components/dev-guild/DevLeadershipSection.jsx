@@ -1,7 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { DEVS_GUILD_MEMBERS } from '../../data/teamPageData';
-import { assetUrl } from '../../utils/assetUrl';
 
 export default function DevLeadershipSection() {
   const leadership = [
@@ -46,7 +45,7 @@ export default function DevLeadershipSection() {
                   alt={lead.name}
                   className="lead-photo-img"
                   onError={(e) => {
-                    e.currentTarget.src = assetUrl('/images/avatar-placeholder.png');
+                    e.currentTarget.src = '/images/avatar-placeholder.png';
                   }}
                 />
                 <div className="lead-badge-pill">{lead.role}</div>

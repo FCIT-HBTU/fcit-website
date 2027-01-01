@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
-import Breadcrumbs from '../components/common/Breadcrumbs';
-import SectionLabel from '../components/common/SectionLabel';
-import PrintRegistrationMarks from '../components/textures/PrintRegistrationMarks';
-import HalftonePattern from '../components/textures/HalftonePattern';
+import Breadcrumbs from '../components/Breadcrumbs';
+import SectionLabel from '../components/SectionLabel';
+import PrintRegistrationMarks from '../textures/PrintRegistrationMarks';
+import HalftonePattern from '../textures/HalftonePattern';
 import { useLightbox } from '../layouts/RootLayout';
 import { galleryItems } from '../data/galleryData';
 

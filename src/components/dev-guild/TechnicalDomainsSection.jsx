@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import { assetUrl } from '../../utils/assetUrl';
 
 const DOMAINS_DATA = [
   {
@@ -7,7 +6,7 @@ const DOMAINS_DATA = [
     id: 'full-stack',
     name: 'FULL-STACK SYSTEMS',
     badge: 'ENGINEERING',
-    icon: assetUrl('/assets/dev-guild/icons/code.svg'),
+    icon: '/assets/dev-guild/icons/code.svg',
     summary:
       'Architecting end-to-end reactive applications with clean separation of presentation, state, and persistence layers.',
     topics: [
@@ -26,7 +25,7 @@ const DOMAINS_DATA = [
     id: 'backend',
     name: 'BACKEND ENGINEERING',
     badge: 'DISTRIBUTED',
-    icon: assetUrl('/assets/dev-guild/icons/server.svg'),
+    icon: '/assets/dev-guild/icons/server.svg',
     summary:
       'Designing high-concurrency microservices, idempotent RESTful and GraphQL APIs, and reliable message pipelines.',
     topics: [
@@ -45,7 +44,7 @@ const DOMAINS_DATA = [
     id: 'devops',
     name: 'CLOUD & DEVOPS',
     badge: 'INFRASTRUCTURE',
-    icon: assetUrl('/assets/dev-guild/icons/cloud.svg'),
+    icon: '/assets/dev-guild/icons/cloud.svg',
     summary:
       'Containerized deployment topologies, automated CI/CD pipelines, and robust production Linux server hardening.',
     topics: [
@@ -64,7 +63,7 @@ const DOMAINS_DATA = [
     id: 'open-source',
     name: 'OPEN SOURCE ENGINEERING',
     badge: 'COMMUNITY',
-    icon: assetUrl('/assets/dev-guild/icons/cube.svg'),
+    icon: '/assets/dev-guild/icons/cube.svg',
     summary:
       'Cultivating upstream contribution etiquette, code review rigor, package publishing, and mentorship for GSoC/LFX.',
     topics: [

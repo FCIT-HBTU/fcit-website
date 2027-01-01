@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { assetUrl } from '../../utils/assetUrl';
 
 const GUILD_PROJECTS = [
   {
@@ -21,7 +20,7 @@ const GUILD_PROJECTS = [
     ],
     repoUrl: 'https://github.com/fcit-hbtu/open-source-desk',
     demoUrl: 'https://desk.fcit-hbtu.org',
-    image: assetUrl('/images/open-source.svg'),
+    image: '/images/open-source.svg',
   },
   {
     slug: 'gridsage-ai',
@@ -41,7 +40,7 @@ const GUILD_PROJECTS = [
     ],
     repoUrl: 'https://github.com/fcit-hbtu/gridsage-ai',
     demoUrl: 'https://gridsage.fcit-hbtu.org',
-    image: assetUrl('/images/project-gridsage.svg'),
+    image: '/images/project-gridsage.svg',
   },
   {
     slug: 'code-arena-hbtu',
@@ -61,7 +60,7 @@ const GUILD_PROJECTS = [
     ],
     repoUrl: 'https://github.com/fcit-hbtu/code-arena',
     demoUrl: 'https://judge.fcit-hbtu.org',
-    image: assetUrl('/images/hackathon-night.svg'),
+    image: '/images/hackathon-night.svg',
   },
   {
     slug: 'campus-mesh-os',
@@ -81,7 +80,7 @@ const GUILD_PROJECTS = [
     ],
     repoUrl: 'https://github.com/fcit-hbtu/campus-mesh-os',
     demoUrl: 'https://mesh.fcit-hbtu.org',
-    image: assetUrl('/images/campus-architecture.svg'),
+    image: '/images/campus-architecture.svg',
   },
 ];
 

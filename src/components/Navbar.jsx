@@ -1,21 +1,43 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { isHeroIntroCompleted, setHeroIntroCompleted, subscribeHeroIntro } from '../../utils/introState';
-import { assetUrl } from '../../utils/assetUrl';
-import {
-  WORKING_GUILDS_OPTIONS,
-  PRIMARY_LINKS_BEFORE,
-  PRIMARY_LINKS_AFTER,
-  MORE_LINKS,
-} from '../../constants/navigation';
-import '../../styles/animations/navbarEntrance.css';
-import '../../styles/components/guildDropdown.css';
-
-export { WORKING_GUILDS_OPTIONS };
+import { isHeroIntroCompleted, setHeroIntroCompleted, subscribeHeroIntro } from '../utils/introState';
+import '../styles/navbarEntrance.css';
+import '../styles/guildDropdown.css';
 
 // Module-scoped flag so entrance animation runs ONCE per page session / refresh / direct load,
 // and persists across client-side SPA routing.
 let hasPlayedEntranceAnimation = false;
+
+export const WORKING_GUILDS_OPTIONS = [
+  {
+    id: 'devs-guild',
+    name: "DEV'S GUILD",
+    domain: 'Software engineering & architecture',
+    path: '/guilds/dev',
+    num: '01',
+  },
+  {
+    id: 'intelligence-guild',
+    name: 'INTELLIGENCE GUILD',
+    domain: 'Artificial intelligence & machine learning',
+    path: '/guilds/intelligence',
+    num: '02',
+  },
+  {
+    id: 'algocrew',
+    name: 'ALGOCREW',
+    domain: 'Algorithms & competitive programming',
+    path: '/guilds/algocrew',
+    num: '03',
+  },
+  {
+    id: 'fusion-x',
+    name: 'FUSION X',
+    domain: 'Interdisciplinary research & innovation',
+    path: '/guilds/fusion-x',
+    num: '04',
+  },
+];
 
 export function Navbar() {
   const location = useLocation();
@@ -161,8 +183,16 @@ export function Navbar() {
     };
   }, []);
 
-  const primaryLinksBefore = PRIMARY_LINKS_BEFORE;
-  const primaryLinksAfter = PRIMARY_LINKS_AFTER;
+  const primaryLinksBefore = [
+    { label: 'Home', path: '/' },
+    { label: 'About', path: '/about' },
+  ];
+
+  const primaryLinksAfter = [
+    { label: 'Projects', path: '/projects' },
+    { label: 'Events', path: '/events' },
+    { label: 'People', path: '/team' },
+  ];
 
   const getIsActive = (targetPath) => {
     const current = location.pathname.replace(/\/+$/, '') || '/';
@@ -193,7 +223,13 @@ export function Navbar() {
     }
   };
 
-  const moreLinks = MORE_LINKS;
+  const moreLinks = [
+    { label: 'Achievements', path: '/achievements', num: '07' },
+    { label: 'Gallery', path: '/gallery', num: '08' },
+    { label: 'Announcements', path: '/announcements', num: '09' },
+    { label: 'Publications', path: '/publications', num: '10' },
+    { label: 'Contact', path: '/contact', num: '11' },
+  ];
 
   const isMoreActive = moreLinks.some(link => getIsActive(link.path));
 
@@ -212,7 +248,7 @@ export function Navbar() {
           {/* Brand Logo & Editorial Wordmark */}
           <Link to="/" className="brand-editorial" aria-label="FCIT Homepage">
             <img
-              src={assetUrl('/images/fcit-logo-circle.png')}
+              src="/images/fcit-logo-circle.png"
               alt="FCIT Crest Logo"
               className="brand-editorial-logo"
               width="48"
@@ -396,7 +432,7 @@ export function Navbar() {
               aria-label="HBTU Official University Website"
             >
               <img
-                src={assetUrl('/images/hbtu-seal.png')}
+                src="/images/hbtu-seal.png"
                 alt="Harcourt Butler Technical University Kanpur Official Seal"
                 className="header-hbtu-seal-img"
                 width="34"

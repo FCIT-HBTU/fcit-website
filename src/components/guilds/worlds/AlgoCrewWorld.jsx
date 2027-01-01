@@ -160,18 +160,8 @@ export default function AlgoCrewWorld({ isInView = true }) {
                 return (
                   <div
                     key={idx}
-                    role="button"
-                    tabIndex={0}
-                    aria-label={`Select index ${idx}, value ${val}`}
-                    aria-pressed={isActive}
                     className={`sort-bar-column ${isActive ? 'is-bar-active' : ''}`}
                     onClick={() => setActiveBarIdx(idx)}
-                    onKeyDown={(e) => {
-                      if (e.key === 'Enter' || e.key === ' ') {
-                        e.preventDefault();
-                        setActiveBarIdx(idx);
-                      }
-                    }}
                     title={`Index ${idx}: value ${val}`}
                   >
                     <span className="bar-val-label">{val}</span>

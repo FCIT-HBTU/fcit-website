@@ -1,13 +1,12 @@
 import React, { useEffect, createContext, useContext, useState } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
-import Navbar from '../components/layout/Navbar';
-import Footer from '../components/layout/Footer';
-import TextureOverlay from '../components/textures/TextureOverlay';
-import QuillCursor from '../components/common/QuillCursor';
-import GalleryLightbox from '../components/common/GalleryLightbox';
-import RouteErrorBoundary from '../components/common/RouteErrorBoundary';
-import useScrollProgress from '../hooks/useScrollProgress';
-import useRevealObserver from '../hooks/useRevealObserver';
+import Navbar from '../components/Navbar';
+import Footer from '../components/Footer';
+import TextureOverlay from '../textures/TextureOverlay';
+import QuillCursor from '../components/QuillCursor';
+import GalleryLightbox from '../components/GalleryLightbox';
+import useScrollProgress from '../animations/useScrollProgress';
+import useRevealObserver from '../animations/useRevealObserver';
 
 export const LightboxContext = createContext({
   openLightbox: () => {},
@@ -67,9 +66,7 @@ export function RootLayout() {
           }`}
           style={{ flexGrow: 1 }}
         >
-          <RouteErrorBoundary resetKey={location.pathname}>
-            <Outlet />
-          </RouteErrorBoundary>
+          <Outlet />
         </main>
 
         <Footer />

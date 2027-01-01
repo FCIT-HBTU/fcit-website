@@ -1,5 +1,5 @@
 import React from 'react';
-import ImageWithFallback from '../common/ImageWithFallback';
+import ImageWithFallback from '../ImageWithFallback';
 
 export function TeamMemberCard({
   member,

@@ -8,21 +8,14 @@
     <meta property="og:title" content="FCIT — Fraternity of Computer Science & IT · HBTU Kanpur" />
     <meta property="og:description" content="Where ideas become innovation. An experimental heritage editorial publication & community platform for computing at HBTU Kanpur." />
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="FCIT · HBTU Kanpur" />
-    <meta property="og:url" content="https://fcit-hbtu.github.io/fcit-website/" />
-    <meta property="og:image" content="https://fcit-hbtu.github.io/fcit-website/images/fcit-logo-circle-512.png" />
-    <meta name="twitter:card" content="summary" />
-    <meta name="twitter:title" content="FCIT — Fraternity of Computer Science & IT · HBTU Kanpur" />
-    <meta name="twitter:description" content="FCIT — Fraternity of Computer Science & IT, Harcourt Butler Technical University, Kanpur." />
-    <meta name="twitter:image" content="https://fcit-hbtu.github.io/fcit-website/images/fcit-logo-circle-512.png" />
-    <link rel="canonical" href="https://fcit-hbtu.github.io/fcit-website/" />
     <title>FCIT — Fraternity of Computer Science &amp; IT · HBTU Kanpur</title>
     <link rel="icon" type="image/png" href="/images/fcit-logo.png" />
+    <link rel="preload" href="/node_modules/@fontsource/newsreader/files/newsreader-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
     <script>
       (function() {
         try {
-          var p = window.location.pathname.replace(/\/+$/, '');
-          var isHome = p === '' || p === '/index.html' || p === '/fcit-website' || p === '/fcit-website/index.html';
+          var p = window.location.pathname;
+          var isHome = p === '/' || p === '' || p === '/index.html';
           var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
           if (isHome && !prefersReduced) {
             document.documentElement.classList.add('fcit-intro-pending');

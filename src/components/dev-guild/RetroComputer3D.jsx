@@ -1,7 +1,6 @@
 import React, { useEffect, useRef, useState, useCallback } from 'react';
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
-import { assetUrl } from '../../utils/assetUrl';
 
 /**
  * RetroComputer3D
@@ -312,7 +311,7 @@ export default function RetroComputer3D({
     // Load Base Texture
     const baseImg = new Image();
     baseImg.crossOrigin = 'anonymous';
-    baseImg.src = assetUrl('/assets/dev-guild/images/devs_diffuse.png');
+    baseImg.src = '/assets/dev-guild/images/devs_diffuse.png';
     baseImg.onload = () => {
       threeRef.current.baseImg = baseImg;
       drawScreenToAtlas(bootState, activeCommand);
@@ -328,7 +327,7 @@ export default function RetroComputer3D({
     // 6. Load GLB Model
     const loader = new GLTFLoader();
     loader.load(
-      assetUrl('/assets/dev-guild/models/retro_computer.glb'),
+      '/assets/dev-guild/models/retro_computer.glb',
       (gltf) => {
         const computerModel = gltf.scene;
 
@@ -474,17 +473,8 @@ export default function RetroComputer3D({
   return (
     <div
       ref={mountRef}
-      role="button"
-      tabIndex={0}
-      aria-label="Interactive 3D retro computer. Press Enter or Space to cycle terminal commands."
       className={`retro-computer-3d-wrapper ${className}`}
       onClick={handleContainerClick}
-      onKeyDown={(e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          handleContainerClick();
-        }
-      }}
       title="Click retro computer to interact"
       style={{
         position: 'relative',
@@ -506,7 +496,7 @@ export default function RetroComputer3D({
       {loadError && (
         <div className="computer-3d-fallback">
           <img
-            src={assetUrl('/assets/dev-guild/images/retro-crt-computer-hero.png')}
+            src="/assets/dev-guild/images/retro-crt-computer-hero.png"
             alt="Dev's Guild Retro CRT Workstation"
             className="fallback-img"
           />

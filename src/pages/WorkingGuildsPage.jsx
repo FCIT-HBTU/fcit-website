@@ -1,12 +1,12 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import Breadcrumbs from '../components/common/Breadcrumbs';
+import Breadcrumbs from '../components/Breadcrumbs';
 import GuildInteractiveStage from '../components/guilds/GuildInteractiveStage';
 import { GUILDS_DETAILED } from '../data/guildsDetailedData';
-import '../styles/pages/guildStory.css';
-import '../styles/pages/homeGuildsRedesign.css';
-import '../styles/pages/guildEnrichment.css';
-import '../styles/pages/guildWorlds.css';
+import '../styles/guildStory.css';
+import '../styles/homeGuildsRedesign.css';
+import '../styles/guildEnrichment.css';
+import '../styles/guildWorlds.css';
 
 const GUILDS = GUILDS_DETAILED;
 

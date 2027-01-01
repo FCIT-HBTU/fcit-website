@@ -12,8 +12,6 @@
  * and authentic projects from projectsData.js. Zero fabricated member data.
  */
 
-import { assetUrl } from '../utils/assetUrl';
-
 import {
   DEVS_GUILD_MEMBERS,
   INTELLIGENCE_GUILD_MEMBERS,
@@ -34,7 +32,7 @@ export const GUILDS_DETAILED = [
       "Dev's Guild is the software engineering and infrastructure community of FCIT. We architect resilient web applications, distributed backend services, cloud environments, and open-source tooling from first principles. Here, theoretical computing systems meet industrial software craftsmanship.",
     introduction:
       "Dev's Guild is the software engineering and infrastructure community of FCIT. We architect resilient web applications, distributed backend services, cloud environments, and open-source tooling from first principles. Here, theoretical computing systems meet industrial software craftsmanship.",
-    bgImage: assetUrl('/images/guilds/01-devs-guild.webp'),
+    bgImage: '/images/guilds/01-devs-guild.webp',
     alt: "Dev's Guild — architectural gateway with glowing golden pathway, server infrastructure and burgundy ribbon",
     layout: 'dev',
     decorType: 'devs',
@@ -218,7 +216,7 @@ export const GUILDS_DETAILED = [
       'Intelligence Guild is the machine intelligence, data science, and applied artificial intelligence research collective of FCIT. We investigate neural architectures, transformer models, computer vision systems, and efficient edge inference. We bridge mathematical formulations with production-grade AI pipelines.',
     introduction:
       'Intelligence Guild is the machine intelligence, data science, and applied artificial intelligence research collective of FCIT. We investigate neural architectures, transformer models, computer vision systems, and efficient edge inference. We bridge mathematical formulations with production-grade AI pipelines.',
-    bgImage: assetUrl('/images/guilds/02-intelligence-guild.webp'),
+    bgImage: '/images/guilds/02-intelligence-guild.webp',
     alt: 'Intelligence Guild — classical marble sculpture with a golden neural network constellation',
     layout: 'intelligence',
     decorType: 'intelligence',
@@ -401,7 +399,7 @@ export const GUILDS_DETAILED = [
       'AlgoCrew is the algorithmic problem-solving crucible of FCIT. We cultivate rigor in computational complexity, advanced graph theory, dynamic programming, and competitive programming. Through intense weekly contest practice, mathematical proofs, and peer problem-solving, we prepare students for ICPC, Codeforces, and top-tier technical challenges.',
     introduction:
       'AlgoCrew is the algorithmic problem-solving crucible of FCIT. We cultivate rigor in computational complexity, advanced graph theory, dynamic programming, and competitive programming. Through intense weekly contest practice, mathematical proofs, and peer problem-solving, we prepare students for ICPC, Codeforces, and top-tier technical challenges.',
-    bgImage: assetUrl('/images/guilds/03-algocrew.webp'),
+    bgImage: '/images/guilds/03-algocrew.webp',
     alt: 'AlgoCrew — geometric algorithmic cubes and interconnected graph pathways',
     layout: 'algo',
     decorType: 'algo',
@@ -584,7 +582,7 @@ export const GUILDS_DETAILED = [
       'Fusion X is the experimental frontier where digital computation meets physical hardware and interdisciplinary research. We prototype embedded microcontrollers, IoT sensor networks, robotics control loops, and hardware-software integrations. We take software off the screen and embed it into physical reality.',
     introduction:
       'Fusion X is the experimental frontier where digital computation meets physical hardware and interdisciplinary research. We prototype embedded microcontrollers, IoT sensor networks, robotics control loops, and hardware-software integrations. We take software off the screen and embed it into physical reality.',
-    bgImage: assetUrl('/images/guilds/04-fusion-x.webp'),
+    bgImage: '/images/guilds/04-fusion-x.webp',
     alt: 'Fusion X — golden orbital armillary structure surrounding a luminous geometric core',
     layout: 'fusion',
     decorType: 'fusion',

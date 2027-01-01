@@ -1,9 +1,8 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import SectionLabel from '../components/common/SectionLabel';
-import Breadcrumbs from '../components/common/Breadcrumbs';
-import HalftonePattern from '../components/textures/HalftonePattern';
-import { assetUrl } from '../utils/assetUrl';
+import SectionLabel from '../components/SectionLabel';
+import Breadcrumbs from '../components/Breadcrumbs';
+import HalftonePattern from '../textures/HalftonePattern';
 
 export function AboutPage() {
   const milestones = [
@@ -88,7 +87,7 @@ export function AboutPage() {
               }}
             >
               <img
-                src={assetUrl('/images/cse-department-building.jpg')}
+                src="/images/cse-department-building.jpg"
                 alt="Department of Computer Science & Engineering Building Facade, HBTU East Campus"
                 style={{ width: '100%', height: 'auto', border: '1px solid var(--border-light)', marginBottom: '14px', objectFit: 'cover' }}
               />

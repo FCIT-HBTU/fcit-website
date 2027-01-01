@@ -1,6 +1,6 @@
 import React, { useState, useMemo } from 'react';
 import { Link } from 'react-router-dom';
-import SectionLabel from '../components/common/SectionLabel';
+import SectionLabel from '../components/SectionLabel';
 import { announcements } from '../data/announcementsData';
 
 export default function AnnouncementsPage() {

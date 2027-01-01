@@ -4,8 +4,6 @@
  * and annual student membership announcements from FCIT at Harcourt Butler Technical University.
  */
 
-import { assetUrl } from '../utils/assetUrl';
-
 export const announcements = [
   {
     id: "ann-04",
@@ -19,7 +17,7 @@ export const announcements = [
     uploadDate: "2025-05-28",
     publicationDate: "2025-05-28",
     expiryDate: null,
-    fileUrl: assetUrl("/documents/notices/FCIT-NOT-2025-04-Department-Colloquium.pdf"),
+    fileUrl: "/documents/notices/FCIT-NOT-2025-04-Department-Colloquium.pdf",
     originalFileName: "FCIT-NOT-2025-04-Department-Colloquium.pdf",
     fileType: "PDF",
     fileSize: "2.9 KB",
@@ -39,7 +37,7 @@ export const announcements = [
     uploadDate: "2025-05-12",
     publicationDate: "2025-05-12",
     expiryDate: null,
-    fileUrl: assetUrl("/documents/notices/FCIT-NOT-2025-03-Open-Source-Summit.pdf"),
+    fileUrl: "/documents/notices/FCIT-NOT-2025-03-Open-Source-Summit.pdf",
     originalFileName: "FCIT-NOT-2025-03-Open-Source-Summit.pdf",
     fileType: "PDF",
     fileSize: "3.0 KB",
@@ -59,7 +57,7 @@ export const announcements = [
     uploadDate: "2025-03-15",
     publicationDate: "2025-03-15",
     expiryDate: null,
-    fileUrl: assetUrl("/documents/notices/FCIT-NOT-2025-01-Membership-Selection.pdf"),
+    fileUrl: "/documents/notices/FCIT-NOT-2025-01-Membership-Selection.pdf",
     originalFileName: "FCIT-NOT-2025-01-Membership-Selection.pdf",
     fileType: "PDF",
     fileSize: "3.1 KB",
@@ -79,7 +77,7 @@ export const announcements = [
     uploadDate: "2025-04-02",
     publicationDate: "2025-04-02",
     expiryDate: "2025-04-12",
-    fileUrl: assetUrl("/documents/notices/FCIT-NOT-2025-02-Systems-Kernel-Workshop.pdf"),
+    fileUrl: "/documents/notices/FCIT-NOT-2025-02-Systems-Kernel-Workshop.pdf",
     originalFileName: "FCIT-NOT-2025-02-Systems-Kernel-Workshop.pdf",
     fileType: "PDF",
     fileSize: "3.0 KB",
@@ -99,7 +97,7 @@ export const announcements = [
     uploadDate: "2024-10-18",
     publicationDate: "2024-10-18",
     expiryDate: "2024-10-25",
-    fileUrl: assetUrl("/documents/notices/FCIT-NOT-2024-01-HackCSE-Rulebook.pdf"),
+    fileUrl: "/documents/notices/FCIT-NOT-2024-01-HackCSE-Rulebook.pdf",
     originalFileName: "FCIT-NOT-2024-01-HackCSE-Rulebook.pdf",
     fileType: "PDF",
     fileSize: "2.9 KB",

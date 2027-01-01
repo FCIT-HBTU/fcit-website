@@ -1,5 +1,4 @@
 import React from 'react';
-import { assetUrl } from '../../utils/assetUrl';
 
 export default function GuildLeadership({ leadership = [], guildName = '' }) {
   return (
@@ -27,7 +26,7 @@ export default function GuildLeadership({ leadership = [], guildName = '' }) {
                   className="leader-portrait-img"
                   onError={(e) => {
                     // Fallback to campus architecture SVG if webp fails to load
-                    e.currentTarget.src = assetUrl('/images/campus-architecture.svg');
+                    e.currentTarget.src = '/images/campus-architecture.svg';
                   }}
                 />
                 <div className="leader-portrait-tint" aria-hidden="true" />

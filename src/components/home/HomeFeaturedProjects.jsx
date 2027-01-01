@@ -1,7 +1,7 @@
 import React, { useState, useRef, useEffect, useLayoutEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { gsap } from '../../animations/motion';
-import SectionLabel from '../common/SectionLabel';
+import gsap from 'gsap';
+import SectionLabel from '../SectionLabel';
 import { projects } from '../../data/projectsData';
 
 export default function HomeFeaturedProjects() {
@@ -49,21 +49,17 @@ export default function HomeFeaturedProjects() {
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (prefersReduced) return;
 
-    const ctx = gsap.context(() => {
-      gsap.fromTo(
-        '.home-project-assembled-stage',
-        { clipPath: 'inset(0% 100% 0% 0%)', opacity: 0.6 },
-        { clipPath: 'inset(0% 0% 0% 0%)', opacity: 1, duration: 0.55, ease: 'power3.out' }
-      );
+    gsap.fromTo(
+      stageRef.current.querySelector('.home-project-assembled-stage'),
+      { clipPath: 'inset(0% 100% 0% 0%)', opacity: 0.6 },
+      { clipPath: 'inset(0% 0% 0% 0%)', opacity: 1, duration: 0.55, ease: 'power3.out' }
+    );
 
-      gsap.fromTo(
-        '.home-project-content',
-        { y: 16, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.45, ease: 'power2.out' }
-      );
-    }, stageRef);
-
-    return () => ctx.revert();
+    gsap.fromTo(
+      stageRef.current.querySelector('.home-project-content'),
+      { y: 16, opacity: 0 },
+      { y: 0, opacity: 1, duration: 0.45, ease: 'power2.out' }
+    );
   }, [activeIdx]);
 
   const handleTouchStart = (e) => {

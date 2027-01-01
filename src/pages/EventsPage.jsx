@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
-import Breadcrumbs from '../components/common/Breadcrumbs';
-import SectionLabel from '../components/common/SectionLabel';
-import EventPosterCard from '../components/cards/EventPosterCard';
+import Breadcrumbs from '../components/Breadcrumbs';
+import SectionLabel from '../components/SectionLabel';
+import EventPosterCard from '../components/EventPosterCard';
 import { events } from '../data/eventsData';
 
 export function EventsPage() {

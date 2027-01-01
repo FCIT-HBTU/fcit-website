@@ -154,8 +154,7 @@
 .dev-hero-chapter-tag {
   display: flex;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 8px 12px;
+  gap: 12px;
   font-family: 'IBM Plex Mono', monospace;
   font-size: 12px;
   letter-spacing: 0.16em;
@@ -275,12 +274,7 @@
   margin-top: 14px;
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  flex-wrap: wrap;
-  max-width: 100%;
-  box-sizing: border-box;
-  text-align: center;
-  gap: 6px 8px;
+  gap: 8px;
   font-family: 'IBM Plex Mono', monospace;
   font-size: 10px;
   letter-spacing: 0.16em;
@@ -1618,14 +1612,9 @@
 
 @media (max-width: 860px) {
   .dev-hero-composition {
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: 1fr;
     min-height: auto;
     gap: 40px;
-  }
-
-  .dev-hero-left,
-  .dev-hero-right {
-    min-width: 0;
   }
 
   .dev-hero-right {

@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
-import Breadcrumbs from '../components/common/Breadcrumbs';
-import SectionLabel from '../components/common/SectionLabel';
-import ProjectCard from '../components/cards/ProjectCard';
+import Breadcrumbs from '../components/Breadcrumbs';
+import SectionLabel from '../components/SectionLabel';
+import ProjectCard from '../components/ProjectCard';
 import { projects } from '../data/projectsData';
 
 export function ProjectsPage() {

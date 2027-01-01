@@ -1,8 +1,8 @@
 import React from 'react';
 import { useParams, Link } from 'react-router-dom';
-import Breadcrumbs from '../components/common/Breadcrumbs';
-import SectionLabel from '../components/common/SectionLabel';
-import HalftonePattern from '../components/textures/HalftonePattern';
+import Breadcrumbs from '../components/Breadcrumbs';
+import SectionLabel from '../components/SectionLabel';
+import HalftonePattern from '../textures/HalftonePattern';
 import { projects } from '../data/projectsData';
 
 export function ProjectDetailPage() {

@@ -2,7 +2,7 @@ import React, { useLayoutEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { announcements } from '../../data/announcementsData';
 import { gsap, ScrollTrigger } from '../../animations/motion';
-import '../../styles/components/homeNoticesRepository.css';
+import '../../styles/homeNoticesRepository.css';
 
 export default function HomeAnnouncementsStrip() {
   const sectionRef = useRef(null);

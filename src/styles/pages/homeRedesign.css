@@ -1,4 +1,0 @@
-/* Homepage master stylesheet — imports modular sections in exact cascade order. */
-@import './home/homeSections.css';
-@import './announcements.css';
-@import './home/homeMasterSections.css';

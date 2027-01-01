@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import PrintRegistrationMarks from '../textures/PrintRegistrationMarks';
 import Stamp from '../textures/Stamp';
-import { assetUrl } from '../../utils/assetUrl';
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
@@ -21,7 +20,7 @@ export function Footer() {
             <div className="footer-logo-row">
               <div style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}>
                 <img
-                  src={assetUrl('/images/fcit-logo-circle.png')}
+                  src="/images/fcit-logo-circle.png"
                   alt="FCIT Crest"
                   width="52"
                   height="52"
