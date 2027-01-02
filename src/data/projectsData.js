@@ -2,42 +2,6 @@ import { assetUrl } from '../utils/assetUrl';
 
 export const projects = [
   {
-    slug: 'gridsage-ai',
-    id: '01',
-    title: 'GridSage AI',
-    subtitle: 'Adaptive Smart-Grid Electricity Demand Forecasting & Neural Load Balancing',
-    category: 'MACHINE LEARNING / SYSTEMS',
-    status: 'RESEARCH PROTOTYPE',
-    year: '2025',
-    image: assetUrl('/images/project-gridsage.svg'),
-    alt: 'GridSage AI demand forecasting neural architecture diagram and metrics',
-    featured: true,
-    shortDesc: 'A spatial-temporal neural network predicting microgrid electricity demand fluctuations to stabilize campus power distribution.',
-    overview: 'GridSage AI investigates time-series forecasting across decentralized electrical substations. Leveraging temporal convolutional networks combined with lightweight attention heads, it forecasts sudden load spikes up to 48 hours in advance with a sub-3% Mean Absolute Percentage Error (MAPE).',
-    problemStatement: 'University and municipal electrical distribution grids endure severe efficiency losses and transformer strain due to uncoordinated peak loads from academic labs, student dormitories, and cooling plants. Conventional statistical models fail to handle non-linear volatility driven by seasonal weather changes and sporadic campus events.',
-    architecture: [
-      { layer: 'Telemetry Ingestion', detail: 'Edge IoT sensor nodes stream voltage and current telemetry via MQTT protocol into a low-latency TimescaleDB cluster.' },
-      { layer: 'Feature Pipeline', detail: 'Real-time sliding window transformers compute rolling harmonic distortion, degree-day temperature deltas, and localized solar irradiance.' },
-      { layer: 'Inference Engine', detail: 'A hybrid TCN-LSTM recurrent predictor deployed via ONNX Runtime on low-power edge servers delivers millisecond-scale forecasting.' },
-      { layer: 'Control Dispatch', detail: 'Automated policy agent alerts substation operators and triggers scheduled battery storage discharge cycles.' },
-    ],
-    techStack: ['Python', 'PyTorch', 'TimescaleDB', 'FastAPI', 'Docker', 'React', 'D3.js'],
-    tags: ['Forecasting', 'Deep Learning', 'Smart Grid', 'Clean Tech'],
-    metrics: [
-      { label: 'MAPE Accuracy', value: '2.84%' },
-      { label: 'Latency', value: '14ms' },
-      { label: 'Telemetry Stream', value: '10K pts/sec' },
-      { label: 'Energy Saved', value: '18.2%' },
-    ],
-    repoUrl: 'https://github.com/fcit-hbtu/gridsage-ai',
-    demoUrl: 'https://gridsage.fcit-hbtu.org',
-    team: [
-      { name: 'Student Research Lead', role: 'System Architecture & Modeling' },
-      { name: 'Undergraduate Contributor', role: 'IoT Pipeline & Embedded Firmwares' },
-      { name: 'Faculty Advisor', role: 'Department of Electrical & CSE, HBTU' },
-    ],
-  },
-  {
     slug: 'open-source-desk',
     id: '02',
     title: 'Open Source Desk',

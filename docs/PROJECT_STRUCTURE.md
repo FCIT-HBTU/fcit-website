@@ -45,7 +45,7 @@ fcit-website/
 | Modify a Working Guild page | `src/data/guildsDetailedData.js`, `src/components/guilds/`, `src/pages/GuildDetailPage.jsx` |
 | Edit the 3D Dev Lab | `src/pages/DevGuildPage.jsx` and `src/components/dev-guild/RetroComputer3D.jsx` |
 | Update team members or portraits | `src/data/teamPageData.js` and `public/images/team/fcit/` |
-| Update projects (e.g. GridSage AI) | `src/data/projectsData.js` |
+| Update projects | `src/data/projectsData.js` |
 | Update events or announcements | `src/data/eventsData.js`, `src/data/announcementsData.js`, `public/documents/notices/` |
 | Change colours, fonts, or tokens | `src/styles/tokens.css` (and relevant stylesheet in `src/styles/`) |
 | Work with scroll animations | `src/animations/motion.js`, `src/animations/useEditorialScrollReveal.js`, `src/styles/animations.css` |

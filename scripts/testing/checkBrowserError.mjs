@@ -1,8 +1,9 @@
+import { findChrome } from '../utils/findChrome.mjs';
 import os from 'node:os';
 import { spawn } from 'node:child_process';
 import http from 'node:http';
 
-const CHROME = 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
+const CHROME = findChrome();
 const PORT = 9302;
 
 const cp = spawn(CHROME, [

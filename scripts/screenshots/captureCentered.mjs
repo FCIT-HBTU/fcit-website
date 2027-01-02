@@ -1,10 +1,11 @@
+import { findChrome } from '../utils/findChrome.mjs';
 import path from 'node:path';
 import os from 'node:os';
 import { spawn } from 'node:child_process';
 import http from 'node:http';
 import fs from 'node:fs';
 
-const CHROME = 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
+const CHROME = findChrome();
 const ARTIFACTS_DIR = path.join(os.tmpdir(), 'fcit-website-artifacts');
 fs.mkdirSync(ARTIFACTS_DIR, { recursive: true });
 const PORT = 9335;

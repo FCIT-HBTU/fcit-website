@@ -187,7 +187,7 @@ export const events = [
     venue: 'CSE Audio-Visual Hall, HBTU',
     posterHeadline: 'PEELING BACK THE LATENT SPACE.',
     posterTagline: 'QUERY · KEY · VALUE · ROPE · KV-CACHE',
-    image: assetUrl('/images/project-gridsage.svg'),
+    image: assetUrl('/images/workshop-lab.svg'),
     alt: 'Neural Frontiers research salon poster showing transformer matrix products',
     accentColor: '#292827',
     bgColor: '#EBE7DC',

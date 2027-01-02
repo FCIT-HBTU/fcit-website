@@ -79,7 +79,7 @@ export const achievements = [
     citation: 'REGIONAL TECHNICAL UNIVERSITY CONSORTIUM',
     badge: 'WINNERS / 1ST PLACE',
     accentColor: '#B31419',
-    image: assetUrl('/images/project-gridsage.svg'),
+    image: assetUrl('/images/open-source.svg'),
     summary: 'FCIT student team clinched 1st Place out of 65 participating collegiate teams for developing an offline-first emergency relief logistics app running on local mesh networks.',
     impact: 'Shipped a fully functional working Android and Web progressive prototype with peer-to-peer synchronization over Bluetooth LE within 24 continuous hours.',
     domain: 'Offline-First Web & P2P Networks',

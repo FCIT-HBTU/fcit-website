@@ -64,7 +64,7 @@ export const teamGroups = [
         isPlaceholder: true,
         placeholderLabel: 'Technical Coordinator (FCIT Technical Desk)',
         initials: 'TECH',
-        image: assetUrl('/images/project-gridsage.svg'),
+        image: assetUrl('/images/open-source.svg'),
       },
     ],
   },
@@ -153,7 +153,7 @@ export const teamGroups = [
         isPlaceholder: true,
         placeholderLabel: 'Alumni Mentor (Distributed Systems)',
         initials: 'ALM',
-        image: assetUrl('/images/project-gridsage.svg'),
+        image: assetUrl('/images/campus-architecture.svg'),
       },
       {
         id: 'alumni-research',

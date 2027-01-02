@@ -336,20 +336,6 @@ export const GUILDS_DETAILED = [
     ],
     projects: [
       {
-        title: 'GridSage AI',
-        subtitle: 'Smart-Grid Electricity Demand Forecasting',
-        category: 'APPLIED NEURAL SYSTEMS',
-        status: 'RESEARCH PROTOTYPE',
-        summary: 'A spatial-temporal neural network combining TCNs and attention mechanisms to forecast campus electrical load spikes 48 hours in advance.',
-        tech: ['Python', 'PyTorch', 'TimescaleDB', 'FastAPI', 'Docker'],
-        metrics: [
-          { label: 'MAPE Accuracy', value: '2.84%' },
-          { label: 'Inference Latency', value: '14ms' },
-          { label: 'Energy Saved', value: '18.2%' },
-        ],
-        repoUrl: 'https://github.com/fcit-hbtu/gridsage-ai',
-      },
-      {
         title: 'IndicScribe OCR',
         subtitle: 'Attention-Based Handwritten Devanagari Recognition',
         category: 'COMPUTER VISION / NLP',

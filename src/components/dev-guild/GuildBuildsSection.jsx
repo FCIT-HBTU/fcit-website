@@ -24,26 +24,6 @@ const GUILD_PROJECTS = [
     image: assetUrl('/images/open-source.svg'),
   },
   {
-    slug: 'gridsage-ai',
-    id: '02',
-    name: 'GridSage AI',
-    subtitle: 'Adaptive Smart-Grid Electricity Demand Forecasting & Neural Load Balancing',
-    category: 'MACHINE LEARNING / SYSTEMS',
-    status: 'RESEARCH PROTOTYPE',
-    summary:
-      'A spatial-temporal neural network predicting microgrid electricity demand fluctuations to stabilize campus power distribution with sub-3% MAPE.',
-    tech: ['Python', 'PyTorch', 'TimescaleDB', 'FastAPI', 'Docker', 'React'],
-    metrics: [
-      { label: 'MAPE Accuracy', value: '2.84%' },
-      { label: 'Latency', value: '14ms' },
-      { label: 'Telemetry Stream', value: '10K pts/sec' },
-      { label: 'Energy Saved', value: '18.2%' },
-    ],
-    repoUrl: 'https://github.com/fcit-hbtu/gridsage-ai',
-    demoUrl: 'https://gridsage.fcit-hbtu.org',
-    image: assetUrl('/images/project-gridsage.svg'),
-  },
-  {
     slug: 'code-arena-hbtu',
     id: '03',
     name: 'CodeArena',
