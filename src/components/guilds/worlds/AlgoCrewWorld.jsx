@@ -250,7 +250,7 @@ export default function AlgoCrewWorld({ isInView = true }) {
                     key={node.id}
                     className="graph-node-group"
                     onClick={() => handleNodeClick(node.id)}
-                    style={{ cursor: 'pointer' }}
+                    style={{ cursor: 'var(--cursor-pointer)' }}
                   >
                     <circle
                       cx={node.x}

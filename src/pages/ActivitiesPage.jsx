@@ -60,7 +60,7 @@ export function ActivitiesPage() {
                   border: isSelected ? '1px solid var(--color-crimson-red)' : '1px solid var(--border-light)',
                   backgroundColor: isSelected ? 'var(--color-crimson-red)' : 'var(--color-warm-ivory)',
                   color: isSelected ? 'var(--color-warm-ivory)' : 'var(--color-carbon-black)',
-                  cursor: 'pointer',
+                  cursor: 'var(--cursor-pointer)',
                   transition: 'all 0.2s ease',
                   fontWeight: isSelected ? 600 : 400,
                 }}

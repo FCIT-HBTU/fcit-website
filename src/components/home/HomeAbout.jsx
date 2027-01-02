@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import SectionLabel from '../SectionLabel';
+import { assetUrl } from '../../utils/assetUrl';
 
 export default function HomeAbout() {
   return (
@@ -58,7 +59,7 @@ export default function HomeAbout() {
             <div className="home-about-image-card">
               <div className="home-about-image-frame">
                 <img
-                  src="/images/cse-department-building.jpg"
+                  src={assetUrl('/images/cse-department-building.jpg')}
                   alt="Department of Computer Science & Engineering Building, Harcourt Butler Technical University, East Campus"
                   className="home-about-photo"
                   loading="lazy"

@@ -263,11 +263,12 @@ export function EventDetailPage() {
                 </button>
               </form>
             ) : (
-              <div style={{ textAlign: 'center', padding: '30px', backgroundColor: 'var(--color-antique-parchment)', border: '1px solid var(--border-medium)' }}>
-                <span style={{ fontSize: '32px', color: 'var(--color-primary-crimson)' }}>✓</span>
-                <h3 style={{ fontFamily: 'var(--font-serif)', fontSize: '1.6rem', marginTop: '10px', color: 'var(--color-ink-dark)' }}>Registration Confirmed</h3>
+              <div style={{ textAlign: 'center', padding: '30px', backgroundColor: 'var(--color-antique-parchment)', border: '1px solid var(--border-medium)' }} role="status">
+                <span style={{ fontSize: '28px', color: 'var(--color-primary-crimson)' }} aria-hidden="true">i</span>
+                <h3 style={{ fontFamily: 'var(--font-serif)', fontSize: '1.6rem', marginTop: '10px', color: 'var(--color-ink-dark)' }}>Registration Not Yet Connected</h3>
                 <p style={{ fontSize: '0.9375rem', color: 'var(--color-ink-charcoal)', marginTop: '8px' }}>
-                  Your registration for {event.title} has been received. Check your HBTU email for event updates.
+                  Online registration for {event.title} is not connected to a live backend yet, so your details were <strong>not</strong> submitted or saved. Please watch official notices or email{' '}
+                  <a href="mailto:fcit@hbtu.ac.in" style={{ color: 'var(--color-primary-crimson)', fontWeight: 600 }}>fcit@hbtu.ac.in</a>.
                 </p>
               </div>
             )}

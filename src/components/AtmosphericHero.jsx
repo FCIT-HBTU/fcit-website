@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import gsap from "gsap";
 import { isHeroIntroCompleted, setHeroIntroCompleted } from "../utils/introState";
 import "./atmospheric-hero.css";
+import { assetUrl } from '../utils/assetUrl';
 
 export default function AtmosphericHero() {
   const root = useRef(null);
@@ -202,7 +203,7 @@ export default function AtmosphericHero() {
         <img
           ref={logo}
           className="fcit-atmosphere__logo"
-          src="/images/fcit-logo-circle-512.png"
+          src={assetUrl('/images/fcit-logo-circle-512.png')}
           alt="FCIT emblem"
           width="76"
           height="76"

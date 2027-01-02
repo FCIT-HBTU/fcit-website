@@ -45,7 +45,8 @@ export default function DevLeadershipSection() {
                   alt={lead.name}
                   className="lead-photo-img"
                   onError={(e) => {
-                    e.currentTarget.src = '/images/avatar-placeholder.png';
+                    e.currentTarget.onerror = null;
+                    e.currentTarget.src = `${import.meta.env.BASE_URL}images/fcit-logo-circle-512.png`;
                   }}
                 />
                 <div className="lead-badge-pill">{lead.role}</div>

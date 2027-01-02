@@ -129,6 +129,18 @@
   --scroll-progress: 0%;
   --mouse-x:         50vw;
   --mouse-y:         50vh;
+  --cursor-pointer:  pointer;
+  --cursor-default:  default;
+  --mag-x:           0px;
+  --mag-y:           0px;
+
+  /* Supplementary Semantic Accents (referenced by guild/notice/registration styles) */
+  --color-deep-oxblood:     #6E0D11;
+  --color-oxblood-burgundy: #7A0F18;
+  --elem-primary:           var(--color-primary-crimson);
+  --elem-accent:            var(--color-heritage-gold);
+  --elem-glow:              rgba(179, 20, 25, 0.22);
+  --guild-accent:           var(--color-heritage-gold);
 
   color-scheme: light;
 }

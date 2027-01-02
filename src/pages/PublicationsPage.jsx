@@ -151,7 +151,7 @@ export function PublicationsPage() {
                 <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.75rem', color: 'var(--color-crimson-red)', letterSpacing: '0.14em' }}>
                   {selectedTract.issue} · {selectedTract.category}
                 </span>
-                <button type="button" onClick={() => setSelectedTract(null)} style={{ fontSize: '24px', cursor: 'pointer' }}>×</button>
+                <button type="button" onClick={() => setSelectedTract(null)} style={{ fontSize: '24px', cursor: 'var(--cursor-pointer)' }}>×</button>
               </div>
 
               <h2 style={{ fontFamily: 'var(--font-serif)', fontSize: '2rem', fontWeight: 500, color: 'var(--color-carbon-black)', marginBottom: '8px' }}>

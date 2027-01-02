@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState, useCallback } from 'react';
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { assetUrl } from '../../utils/assetUrl';
 
 /**
  * RetroComputer3D
@@ -311,7 +312,7 @@ export default function RetroComputer3D({
     // Load Base Texture
     const baseImg = new Image();
     baseImg.crossOrigin = 'anonymous';
-    baseImg.src = '/assets/dev-guild/images/devs_diffuse.png';
+    baseImg.src = assetUrl('/assets/dev-guild/images/devs_diffuse.png');
     baseImg.onload = () => {
       threeRef.current.baseImg = baseImg;
       drawScreenToAtlas(bootState, activeCommand);
@@ -327,7 +328,7 @@ export default function RetroComputer3D({
     // 6. Load GLB Model
     const loader = new GLTFLoader();
     loader.load(
-      '/assets/dev-guild/models/retro_computer.glb',
+      assetUrl('/assets/dev-guild/models/retro_computer.glb'),
       (gltf) => {
         const computerModel = gltf.scene;
 
@@ -481,7 +482,7 @@ export default function RetroComputer3D({
         width: '100%',
         height: '100%',
         minHeight: '440px',
-        cursor: 'pointer',
+        cursor: 'var(--cursor-pointer)',
       }}
     >
       {/* Loading state indicator */}
@@ -496,7 +497,7 @@ export default function RetroComputer3D({
       {loadError && (
         <div className="computer-3d-fallback">
           <img
-            src="/assets/dev-guild/images/retro-crt-computer-hero.png"
+            src={assetUrl('/assets/dev-guild/images/retro-crt-computer-hero.png')}
             alt="Dev's Guild Retro CRT Workstation"
             className="fallback-img"
           />

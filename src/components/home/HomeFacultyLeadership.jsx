@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import SectionLabel from '../SectionLabel';
 import { LEADERSHIP_MEMBERS } from '../../data/teamPageData';
+import { assetUrl } from '../../utils/assetUrl';
 
 export default function HomeFacultyLeadership() {
   const facultyMembers = [
@@ -12,7 +13,7 @@ export default function HomeFacultyLeadership() {
       institution: 'Harcourt Butler Technical University, Kanpur',
       role: 'Institutional Mentorship & Academic Patronage',
       desc: 'Providing academic governance, institutional resources, and strategic alignment with university research laboratories.',
-      image: '/images/campus-architecture.svg',
+      image: assetUrl('/images/campus-architecture.svg'),
     },
     {
       id: 'faculty-advisor',
@@ -21,7 +22,7 @@ export default function HomeFacultyLeadership() {
       institution: 'Harcourt Butler Technical University, Kanpur',
       role: 'Curricular Guidance & Student Affairs',
       desc: 'Mentoring student technical initiatives, laboratory sessions, and overseeing academic integrity across all FCIT activities.',
-      image: '/images/workshop-lab.svg',
+      image: assetUrl('/images/workshop-lab.svg'),
     },
   ];
 

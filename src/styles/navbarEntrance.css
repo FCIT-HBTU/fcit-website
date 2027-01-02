@@ -259,8 +259,17 @@ html.fcit-intro-pending .site-header,
   .site-header *::after {
     animation: none !important;
     transition: none !important;
-    transform: none !important;
+  }
+
+  .site-header,
+  .site-header.nav-entrance,
+  .site-header .brand-editorial-img,
+  .site-header .brand-editorial-name,
+  .site-header .brand-editorial-sub,
+  .site-header .nav-desktop > *,
+  .site-header .header-hbtu-seal-link,
+  .site-header .mobile-menu-btn {
     opacity: 1 !important;
-    visibility: visible !important;
+    transform: none !important;
   }
 }

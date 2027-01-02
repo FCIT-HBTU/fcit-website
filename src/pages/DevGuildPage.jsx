@@ -7,6 +7,7 @@ import EngineeringPipelineSection from '../components/dev-guild/EngineeringPipel
 import GuildBuildsSection from '../components/dev-guild/GuildBuildsSection';
 import DevLeadershipSection from '../components/dev-guild/DevLeadershipSection';
 import '../styles/devGuild.css';
+import { assetUrl } from '../utils/assetUrl';
 
 export default function DevGuildPage() {
   const [activeCommand, setActiveCommand] = useState('run guild.exe');
@@ -39,7 +40,7 @@ export default function DevGuildPage() {
       <div className="dev-background-grid" aria-hidden="true" />
       <div className="dev-ambient-ribbon" aria-hidden="true">
         <img
-          src="/assets/dev-guild/textures/red-fabric-ribbon.svg"
+          src={assetUrl('/assets/dev-guild/textures/red-fabric-ribbon.svg')}
           alt=""
           className="ribbon-svg"
         />

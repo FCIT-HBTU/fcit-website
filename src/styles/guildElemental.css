@@ -256,7 +256,7 @@
   border: 1px solid rgba(214, 173, 84, 0.45);
   box-shadow: 0 4px 16px rgba(7, 24, 39, 0.06);
   text-decoration: none;
-  cursor: pointer;
+  cursor: var(--cursor-pointer);
   position: relative;
   transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
   max-width: fit-content;

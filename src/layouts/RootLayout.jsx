@@ -3,10 +3,11 @@ import { Outlet, useLocation } from 'react-router-dom';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import TextureOverlay from '../textures/TextureOverlay';
-import ButterflyCursor from '../components/ButterflyCursor';
+import QuillCursor from '../components/QuillCursor';
 import GalleryLightbox from '../components/GalleryLightbox';
 import useScrollProgress from '../animations/useScrollProgress';
 import useRevealObserver from '../animations/useRevealObserver';
+import useEditorialScrollReveal from '../animations/useEditorialScrollReveal';
 
 export const LightboxContext = createContext({
   openLightbox: () => {},
@@ -37,6 +38,7 @@ export function RootLayout() {
   // Hook subscriptions
   useScrollProgress();
   useRevealObserver(location.pathname);
+  useEditorialScrollReveal(location.pathname);
 
   const openLightbox = (item) => setActiveLightboxItem(item);
   const closeLightbox = () => setActiveLightboxItem(null);
@@ -51,7 +53,7 @@ export function RootLayout() {
     <LightboxContext.Provider value={{ openLightbox, closeLightbox }}>
       <div className="site-wrapper" style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
         <div className="scroll-progress-line" aria-hidden="true" />
-        <ButterflyCursor />
+        <QuillCursor />
         <TextureOverlay />
         <Navbar />
 

@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import '../styles/atmosphericBackground.css';
+import { assetUrl } from '../utils/assetUrl';
 
 export function AtmosphericBackground({
   variant = 'hero', // 'hero' | 'intro' | 'subtle'
@@ -172,13 +173,13 @@ export function AtmosphericBackground({
         >
           <div className="cloud-track cloud-track--high">
             <img
-              src="/images/clouds/cloud_layer_high.webp"
+              src={assetUrl('/images/clouds/cloud_layer_high.webp')}
               alt=""
               className="cloud-tile"
               loading="eager"
             />
             <img
-              src="/images/clouds/cloud_layer_high.webp"
+              src={assetUrl('/images/clouds/cloud_layer_high.webp')}
               alt=""
               className="cloud-tile"
               loading="eager"
@@ -193,13 +194,13 @@ export function AtmosphericBackground({
         >
           <div className="cloud-track cloud-track--mid">
             <img
-              src="/images/clouds/cloud_layer_mid.webp"
+              src={assetUrl('/images/clouds/cloud_layer_mid.webp')}
               alt=""
               className="cloud-tile"
               loading="eager"
             />
             <img
-              src="/images/clouds/cloud_layer_mid.webp"
+              src={assetUrl('/images/clouds/cloud_layer_mid.webp')}
               alt=""
               className="cloud-tile"
               loading="eager"
@@ -214,13 +215,13 @@ export function AtmosphericBackground({
         >
           <div className="cloud-track cloud-track--distant">
             <img
-              src="/images/clouds/cloud_layer_distant.webp"
+              src={assetUrl('/images/clouds/cloud_layer_distant.webp')}
               alt=""
               className="cloud-tile"
               loading="eager"
             />
             <img
-              src="/images/clouds/cloud_layer_distant.webp"
+              src={assetUrl('/images/clouds/cloud_layer_distant.webp')}
               alt=""
               className="cloud-tile"
               loading="eager"
@@ -236,13 +237,13 @@ export function AtmosphericBackground({
           >
             <div className="cloud-track cloud-track--front">
               <img
-                src="/images/clouds/cloud_layer_front.webp"
+                src={assetUrl('/images/clouds/cloud_layer_front.webp')}
                 alt=""
                 className="cloud-tile"
                 loading="eager"
               />
               <img
-                src="/images/clouds/cloud_layer_front.webp"
+                src={assetUrl('/images/clouds/cloud_layer_front.webp')}
                 alt=""
                 className="cloud-tile"
                 loading="eager"

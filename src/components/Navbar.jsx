@@ -3,6 +3,7 @@ import { Link, NavLink, useLocation } from 'react-router-dom';
 import { isHeroIntroCompleted, setHeroIntroCompleted, subscribeHeroIntro } from '../utils/introState';
 import '../styles/navbarEntrance.css';
 import '../styles/guildDropdown.css';
+import { assetUrl } from '../utils/assetUrl';
 
 // Module-scoped flag so entrance animation runs ONCE per page session / refresh / direct load,
 // and persists across client-side SPA routing.
@@ -176,9 +177,18 @@ export function Navbar() {
         setGuildDropdownOpen(false);
       }
     }
+    function handleEscape(event) {
+      if (event.key === 'Escape') {
+        if (guildCloseTimerRef.current) clearTimeout(guildCloseTimerRef.current);
+        setGuildDropdownOpen(false);
+        setMoreDropdown(false);
+      }
+    }
     document.addEventListener('mousedown', handleClickOutside);
+    document.addEventListener('keydown', handleEscape);
     return () => {
       document.removeEventListener('mousedown', handleClickOutside);
+      document.removeEventListener('keydown', handleEscape);
       if (guildCloseTimerRef.current) clearTimeout(guildCloseTimerRef.current);
     };
   }, []);
@@ -248,7 +258,7 @@ export function Navbar() {
           {/* Brand Logo & Editorial Wordmark */}
           <Link to="/" className="brand-editorial" aria-label="FCIT Homepage">
             <img
-              src="/images/fcit-logo-circle.png"
+              src={assetUrl('/images/fcit-logo-circle.png')}
               alt="FCIT Crest Logo"
               className="brand-editorial-logo"
               width="48"
@@ -359,7 +369,7 @@ export function Navbar() {
               <button
                 type="button"
                 className={`nav-link-editorial ${isMoreActive ? 'is-active' : ''}`}
-                style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', cursor: 'pointer' }}
+                style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', cursor: 'var(--cursor-pointer)' }}
                 onClick={() => setMoreDropdown(!moreDropdown)}
                 aria-expanded={moreDropdown}
               >
@@ -432,7 +442,7 @@ export function Navbar() {
               aria-label="HBTU Official University Website"
             >
               <img
-                src="/images/hbtu-seal.png"
+                src={assetUrl('/images/hbtu-seal.png')}
                 alt="Harcourt Butler Technical University Kanpur Official Seal"
                 className="header-hbtu-seal-img"
                 width="34"

@@ -102,6 +102,7 @@ export default function HomeFeaturedProjects() {
           <div className="home-project-tabs-list" role="tablist">
             {featured.map((p, idx) => (
               <button
+                type="button"
                 key={p.slug}
                 role="tab"
                 aria-selected={activeIdx === idx}

@@ -148,8 +148,19 @@
   transform: translateX(-50%);
 }
 
+.site-header.is-team-page .mobile-menu-btn {
+  background-color: transparent !important;
+  border: 1px solid rgba(250, 247, 242, 0.35) !important;
+}
+
 .site-header.is-team-page .mobile-menu-btn span {
   background-color: #FAF7F2 !important;
+}
+
+.site-header.is-team-page .header-hbtu-seal-link {
+  background-color: rgba(250, 247, 242, 0.92);
+  border-radius: 6px;
+  padding: 2px 4px;
 }
 
 .team-nav-scroll-indicator {
@@ -532,7 +543,7 @@
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--team-text-muted);
-  cursor: pointer;
+  cursor: var(--cursor-pointer);
   transition: color 0.25s ease;
 }
 
@@ -671,7 +682,7 @@
 .collective-card-item {
   position: relative;
   aspect-ratio: 3 / 4;
-  cursor: pointer;
+  cursor: var(--cursor-pointer);
   width: 100%;
 }
 
@@ -730,7 +741,7 @@
 
 .exec-member-card {
   position: relative;
-  cursor: pointer;
+  cursor: var(--cursor-pointer);
   aspect-ratio: 3 / 4;
   width: 100%;
 }
@@ -817,7 +828,7 @@
 .tech-member-card {
   position: relative;
   aspect-ratio: 3 / 3.9;
-  cursor: pointer;
+  cursor: var(--cursor-pointer);
 }
 
 .tech-member-card .card-caption {
@@ -924,7 +935,7 @@
 .nontech-member-card {
   position: relative;
   aspect-ratio: 3 / 3.9;
-  cursor: pointer;
+  cursor: var(--cursor-pointer);
 }
 
 .nontech-member-card .card-caption {
@@ -1198,7 +1209,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  cursor: pointer;
+  cursor: var(--cursor-pointer);
   font-size: 14px;
   transition: all 0.22s ease;
   z-index: 10;

@@ -24,6 +24,7 @@
 .guild-back-link {
   display: inline-flex;
   align-items: center;
+  white-space: nowrap;
   gap: 8px;
   font-family: "IBM Plex Mono", monospace;
   font-size: 0.78rem;

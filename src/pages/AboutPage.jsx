@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import SectionLabel from '../components/SectionLabel';
 import Breadcrumbs from '../components/Breadcrumbs';
 import HalftonePattern from '../textures/HalftonePattern';
+import { assetUrl } from '../utils/assetUrl';
 
 export function AboutPage() {
   const milestones = [
@@ -87,7 +88,7 @@ export function AboutPage() {
               }}
             >
               <img
-                src="/images/cse-department-building.jpg"
+                src={assetUrl('/images/cse-department-building.jpg')}
                 alt="Department of Computer Science & Engineering Building Facade, HBTU East Campus"
                 style={{ width: '100%', height: 'auto', border: '1px solid var(--border-light)', marginBottom: '14px', objectFit: 'cover' }}
               />

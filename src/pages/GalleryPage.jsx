@@ -68,7 +68,7 @@ export function GalleryPage() {
                   border: isSelected ? '1px solid var(--color-crimson-red)' : '1px solid var(--border-light)',
                   backgroundColor: isSelected ? 'var(--color-crimson-red)' : 'var(--color-warm-ivory)',
                   color: isSelected ? 'var(--color-warm-ivory)' : 'var(--color-carbon-black)',
-                  cursor: 'pointer',
+                  cursor: 'var(--cursor-pointer)',
                   fontWeight: isSelected ? 600 : 400,
                   transition: 'all 0.2s ease',
                 }}
@@ -98,7 +98,7 @@ export function GalleryPage() {
                   minHeight: '320px',
                   position: 'relative',
                   overflow: 'hidden',
-                  cursor: 'pointer',
+                  cursor: 'var(--cursor-pointer)',
                   backgroundColor: 'var(--color-warm-ivory)',
                   border: '1px solid var(--border-medium)',
                   display: 'flex',

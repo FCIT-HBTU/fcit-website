@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import PrintRegistrationMarks from '../textures/PrintRegistrationMarks';
 import Stamp from '../textures/Stamp';
+import { assetUrl } from '../utils/assetUrl';
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
@@ -20,7 +21,7 @@ export function Footer() {
             <div className="footer-logo-row">
               <div style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}>
                 <img
-                  src="/images/fcit-logo-circle.png"
+                  src={assetUrl('/images/fcit-logo-circle.png')}
                   alt="FCIT Crest"
                   width="52"
                   height="52"
@@ -131,7 +132,7 @@ export function Footer() {
             <button
               type="button"
               onClick={() => openLegalModal('Privacy Policy', 'FCIT adheres to ethical computing principles. We do not track personal identifying information, sell user telemetry, or deploy commercial advertising cookies. Any information submitted via student membership forms is utilized solely for academic and event coordination within the Department of Computer Science & Engineering, HBTU Kanpur.')}
-              style={{ color: 'rgba(255, 248, 232, 0.75)', textDecoration: 'underline', cursor: 'pointer', fontFamily: 'inherit', fontSize: 'inherit' }}
+              style={{ color: 'rgba(255, 248, 232, 0.75)', textDecoration: 'underline', cursor: 'var(--cursor-pointer)', fontFamily: 'inherit', fontSize: 'inherit' }}
             >
               Privacy Policy
             </button>
@@ -139,7 +140,7 @@ export function Footer() {
             <button
               type="button"
               onClick={() => openLegalModal('Terms of Engagement', 'FCIT materials, including technical publications, open source toolkits, and event curricula, are published under permissive educational licenses. Code contributions made to FCIT repositories remain the intellectual property of their student authors while licensed under the MIT or Apache 2.0 open-source licenses.')}
-              style={{ color: 'rgba(255, 248, 232, 0.75)', textDecoration: 'underline', cursor: 'pointer', fontFamily: 'inherit', fontSize: 'inherit' }}
+              style={{ color: 'rgba(255, 248, 232, 0.75)', textDecoration: 'underline', cursor: 'var(--cursor-pointer)', fontFamily: 'inherit', fontSize: 'inherit' }}
             >
               Terms of Engagement
             </button>
@@ -173,7 +174,7 @@ export function Footer() {
               <button
                 type="button"
                 onClick={() => setModalContent(null)}
-                style={{ width: '30px', height: '30px', border: '1px solid var(--border-medium)', fontSize: '20px', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
+                style={{ width: '30px', height: '30px', border: '1px solid var(--border-medium)', fontSize: '20px', cursor: 'var(--cursor-pointer)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
               >
                 ×
               </button>

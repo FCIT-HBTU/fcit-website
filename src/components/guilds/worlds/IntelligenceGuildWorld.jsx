@@ -157,7 +157,7 @@ export default function IntelligenceGuildWorld({ isInView = true }) {
                 key={n.id}
                 className="neuron-group"
                 onClick={(e) => handleNeuronClick(n.id, e)}
-                style={{ cursor: 'pointer' }}
+                style={{ cursor: 'var(--cursor-pointer)' }}
               >
                 <circle cx={n.x} cy={n.y} r="14" fill="url(#neuronGlow)" opacity="0.4" />
                 <circle
@@ -189,7 +189,7 @@ export default function IntelligenceGuildWorld({ isInView = true }) {
                   key={n.id}
                   className="neuron-group"
                   onClick={(e) => handleNeuronClick(n.id, e)}
-                  style={{ cursor: 'pointer' }}
+                  style={{ cursor: 'var(--cursor-pointer)' }}
                 >
                   <circle
                     cx={n.x}
@@ -224,7 +224,7 @@ export default function IntelligenceGuildWorld({ isInView = true }) {
                 key={n.id}
                 className="neuron-group"
                 onClick={(e) => handleNeuronClick(n.id, e)}
-                style={{ cursor: 'pointer' }}
+                style={{ cursor: 'var(--cursor-pointer)' }}
               >
                 <circle cx={n.x} cy={n.y} r="15" fill="url(#neuronGlow)" opacity="0.45" />
                 <circle

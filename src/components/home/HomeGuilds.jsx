@@ -5,6 +5,7 @@ import GuildArtworkOverlay from '../guilds/GuildArtworkOverlay';
 import '../../styles/guildStory.css';
 import '../../styles/homeGuildsRedesign.css';
 import '../../styles/guildElemental.css';
+import { assetUrl } from '../../utils/assetUrl';
 
 const GUILDS = [
   {
@@ -13,7 +14,7 @@ const GUILDS = [
     nameLines: ["DEV'S", "GUILD"],
     tagline: 'Build · Deploy · Scale',
     domain: 'Software Engineering',
-    bgImage: '/images/guilds/01-devs-guild.webp',
+    bgImage: assetUrl('/images/guilds/01-devs-guild.webp'),
     alt: "Dev's Guild — glowing architectural gateway and software engineering foundation",
     composition: 'lower-left',
     decorType: 'devs',
@@ -24,7 +25,7 @@ const GUILDS = [
     nameLines: ['INTELLIGENCE', 'GUILD'],
     tagline: 'Teach Machines to Think',
     domain: 'Data Science & AI',
-    bgImage: '/images/guilds/02-intelligence-guild.webp',
+    bgImage: assetUrl('/images/guilds/02-intelligence-guild.webp'),
     alt: 'Intelligence Guild — classical marble bust and neural network constellation',
     composition: 'central',
     decorType: 'intelligence',
@@ -35,7 +36,7 @@ const GUILDS = [
     nameLines: ['ALGOCREW'],
     tagline: 'Think · Solve · Optimise',
     domain: 'Algorithms & Problem Solving',
-    bgImage: '/images/guilds/03-algocrew.webp',
+    bgImage: assetUrl('/images/guilds/03-algocrew.webp'),
     alt: 'AlgoCrew — isometric geometric crystals and graph matrix backdrop',
     composition: 'asymmetric',
     decorType: 'algo',
@@ -46,7 +47,7 @@ const GUILDS = [
     nameLines: ['FUSION X'],
     tagline: 'Research · Connect · Create',
     domain: 'Interdisciplinary Research',
-    bgImage: '/images/guilds/04-fusion-x.webp',
+    bgImage: assetUrl('/images/guilds/04-fusion-x.webp'),
     alt: 'Fusion X — celestial orbits and technological gyroscope research system',
     composition: 'spacious',
     decorType: 'fusion',

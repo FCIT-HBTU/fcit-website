@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState, useMemo } from 'react';
 import gsap from 'gsap';
 import '../styles/welcomeExperience.css';
 import AtmosphericBackground from './AtmosphericBackground';
+import { assetUrl } from '../utils/assetUrl';
 
 export function WelcomeIntro({ onComplete }) {
   const containerRef = useRef(null);
@@ -159,6 +160,7 @@ export function WelcomeIntro({ onComplete }) {
       {/* Top Header Row with Skip Button */}
       <div className="welcome-top-bar">
         <button
+          type="button"
           className="welcome-skip-btn"
           onClick={handleFinish}
           aria-label="Skip welcome animation and enter FCIT homepage immediately"
@@ -172,7 +174,7 @@ export function WelcomeIntro({ onComplete }) {
         {/* Genuine Circular FCIT Logo Mark */}
         <div className="welcome-logo-circle-wrapper">
           <img
-            src="/images/fcit-logo-circle.png"
+            src={assetUrl('/images/fcit-logo-circle.png')}
             alt="FCIT Circular Crest Emblem"
             className="welcome-logo-circle-img"
             width="150"
@@ -213,6 +215,7 @@ export function WelcomeIntro({ onComplete }) {
       {/* Bottom Action Bar */}
       <div className="welcome-bottom-bar">
         <button
+          type="button"
           className="welcome-enter-btn"
           onClick={handleFinish}
           aria-label="Enter FCIT homepage"

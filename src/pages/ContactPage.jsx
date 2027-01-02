@@ -4,6 +4,7 @@ import SectionLabel from '../components/SectionLabel';
 import Stamp from '../textures/Stamp';
 import PrintRegistrationMarks from '../textures/PrintRegistrationMarks';
 import HalftonePattern from '../textures/HalftonePattern';
+import { assetUrl } from '../utils/assetUrl';
 
 export function ContactPage() {
   const [submitted, setSubmitted] = useState(false);
@@ -68,7 +69,7 @@ export function ContactPage() {
               </div>
               <div style={{ marginBottom: '18px', border: '1px solid var(--border-medium)', overflow: 'hidden' }}>
                 <img
-                  src="/images/cse-department-building.jpg"
+                  src={assetUrl('/images/cse-department-building.jpg')}
                   alt="Department of Computer Science & Engineering Building Facade, HBTU East Campus"
                   style={{ width: '100%', height: '190px', objectFit: 'cover', display: 'block' }}
                   loading="lazy"
@@ -197,16 +198,18 @@ export function ContactPage() {
                 </button>
               </form>
             ) : (
-              <div style={{ textAlign: 'center', padding: '36px 20px', backgroundColor: 'var(--color-soft-cream)', border: '1px solid var(--color-heritage-gold)' }}>
-                <span style={{ fontSize: '32px', color: 'var(--color-primary-crimson)' }}>✓</span>
+              <div style={{ textAlign: 'center', padding: '36px 20px', backgroundColor: 'var(--color-soft-cream)', border: '1px solid var(--color-heritage-gold)' }} role="status">
+                <span style={{ fontSize: '28px', color: 'var(--color-primary-crimson)' }} aria-hidden="true">i</span>
                 <h3 style={{ fontFamily: 'var(--font-serif)', fontSize: '1.6rem', marginTop: '10px', color: 'var(--color-ink-dark)' }}>
-                  Dispatch Received
+                  Online Submission Unavailable
                 </h3>
                 <p style={{ fontSize: '0.9375rem', color: 'var(--color-ink-charcoal)', marginTop: '8px' }}>
-                  Thank you for reaching out to the Fraternity of Computer Science &amp; IT. A council member will respond via email shortly.
+                  This form is not connected to a live backend or email service yet, so your message was <strong>not</strong> sent or stored. Please email{' '}
+                  <a href="mailto:fcit@hbtu.ac.in" style={{ color: 'var(--color-primary-crimson)', fontWeight: 600 }}>fcit@hbtu.ac.in</a>{' '}
+                  directly to reach the council.
                 </p>
                 <div style={{ marginTop: '20px' }}>
-                  <Stamp text="LOGGED TO GAZETTE" subtext="HBTU KANPUR" variant="gold" rotate="0deg" />
+                  <Stamp text="DEMO PREVIEW" subtext="NO BACKEND" variant="gold" rotate="0deg" />
                 </div>
               </div>
             )}

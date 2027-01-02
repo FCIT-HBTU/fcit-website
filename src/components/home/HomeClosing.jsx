@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import SectionLabel from '../SectionLabel';
+import { assetUrl } from '../../utils/assetUrl';
 
 export default function HomeClosing() {
   return (
@@ -34,7 +35,7 @@ export default function HomeClosing() {
         {/* Institutional Signature */}
         <div className="home-closing-signature">
           <img
-            src="/images/fcit-logo-circle-512.png"
+            src={assetUrl('/images/fcit-logo-circle-512.png')}
             alt="FCIT Crest"
             className="home-closing-seal"
             width="64"

@@ -252,7 +252,7 @@
   .fcit-atmosphere__content { width: min(100% - 32px, 620px); padding: 5rem 0 4rem; }
   .fcit-atmosphere__layer--front { display: none; }
   .fcit-atmosphere__eyebrow { letter-spacing: .1em; font-size: .7rem; }
-  .fcit-atmosphere h1 { font-size: clamp(2.8rem, 12vw, 4.8rem); }
+  .fcit-atmosphere h1 { font-size: clamp(2.05rem, 11.2vw, 4.8rem); }
   .fcit-atmosphere__actions { gap: 1rem; }
 }
 

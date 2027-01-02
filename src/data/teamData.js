@@ -1,3 +1,5 @@
+import { assetUrl } from '../utils/assetUrl';
+
 export const teamGroups = [
   {
     category: 'FACULTY PATRONAGE & ADVISORY',
@@ -12,7 +14,7 @@ export const teamGroups = [
         isPlaceholder: true,
         placeholderLabel: 'Official Faculty Patron (Designated by HBTU CSE Dept.)',
         initials: 'HOD',
-        image: '/images/campus-architecture.svg',
+        image: assetUrl('/images/campus-architecture.svg'),
       },
       {
         id: 'faculty-convener',
@@ -23,7 +25,7 @@ export const teamGroups = [
         isPlaceholder: true,
         placeholderLabel: 'Faculty Advisor (HBTU CSE Faculty)',
         initials: 'FAC',
-        image: '/images/workshop-lab.svg',
+        image: assetUrl('/images/workshop-lab.svg'),
       },
     ],
   },
@@ -40,7 +42,7 @@ export const teamGroups = [
         isPlaceholder: true,
         placeholderLabel: 'Student Secretary (Designated by FCIT Election)',
         initials: 'SEC',
-        image: '/images/campus-gallery.svg',
+        image: assetUrl('/images/campus-gallery.svg'),
       },
       {
         id: 'joint-secretary',
@@ -51,7 +53,7 @@ export const teamGroups = [
         isPlaceholder: true,
         placeholderLabel: 'Joint Secretary (FCIT Council)',
         initials: 'JSEC',
-        image: '/images/hackathon-night.svg',
+        image: assetUrl('/images/hackathon-night.svg'),
       },
       {
         id: 'technical-head',
@@ -62,7 +64,7 @@ export const teamGroups = [
         isPlaceholder: true,
         placeholderLabel: 'Technical Coordinator (FCIT Technical Desk)',
         initials: 'TECH',
-        image: '/images/project-gridsage.svg',
+        image: assetUrl('/images/project-gridsage.svg'),
       },
     ],
   },
@@ -79,7 +81,7 @@ export const teamGroups = [
         isPlaceholder: true,
         placeholderLabel: 'Domain Lead: Software & Web Systems',
         initials: 'DEV',
-        image: '/images/open-source.svg',
+        image: assetUrl('/images/open-source.svg'),
       },
       {
         id: 'lead-aiml',
@@ -90,7 +92,7 @@ export const teamGroups = [
         isPlaceholder: true,
         placeholderLabel: 'Domain Lead: Artificial Intelligence & ML',
         initials: 'AI',
-        image: '/images/workshop-lab.svg',
+        image: assetUrl('/images/workshop-lab.svg'),
       },
       {
         id: 'lead-cp',
@@ -101,7 +103,7 @@ export const teamGroups = [
         isPlaceholder: true,
         placeholderLabel: 'Domain Lead: Competitive Programming',
         initials: 'CP',
-        image: '/images/campus-architecture.svg',
+        image: assetUrl('/images/campus-architecture.svg'),
       },
       {
         id: 'lead-oss',
@@ -112,7 +114,7 @@ export const teamGroups = [
         isPlaceholder: true,
         placeholderLabel: 'Domain Lead: Open Source & Tooling',
         initials: 'OSS',
-        image: '/images/open-source.svg',
+        image: assetUrl('/images/open-source.svg'),
       },
       {
         id: 'lead-design',
@@ -123,7 +125,7 @@ export const teamGroups = [
         isPlaceholder: true,
         placeholderLabel: 'Domain Lead: Creative Tech & Design',
         initials: 'DES',
-        image: '/images/campus-gallery.svg',
+        image: assetUrl('/images/campus-gallery.svg'),
       },
       {
         id: 'lead-hackathons',
@@ -134,7 +136,7 @@ export const teamGroups = [
         isPlaceholder: true,
         placeholderLabel: 'Domain Lead: Hackathons & Sprints',
         initials: 'HCK',
-        image: '/images/hackathon-night.svg',
+        image: assetUrl('/images/hackathon-night.svg'),
       },
     ],
   },
@@ -151,7 +153,7 @@ export const teamGroups = [
         isPlaceholder: true,
         placeholderLabel: 'Alumni Mentor (Distributed Systems)',
         initials: 'ALM',
-        image: '/images/project-gridsage.svg',
+        image: assetUrl('/images/project-gridsage.svg'),
       },
       {
         id: 'alumni-research',
@@ -162,7 +164,7 @@ export const teamGroups = [
         isPlaceholder: true,
         placeholderLabel: 'Alumni Mentor (Academic Research)',
         initials: 'RES',
-        image: '/images/workshop-lab.svg',
+        image: assetUrl('/images/workshop-lab.svg'),
       },
     ],
   },
