@@ -7,27 +7,38 @@
     "dev": "vite --host 0.0.0.0",
     "build": "vite build",
     "postbuild": "node -e \"const fs = require('fs'); fs.copyFileSync('dist/index.html', 'dist/404.html'); fs.writeFileSync('dist/.nojekyll', '');\"",
-    "preview": "vite preview --host 0.0.0.0"
+    "preview": "vite preview --host 0.0.0.0",
+    "lint": "eslint src",
+    "test": "vitest run",
+    "test:watch": "vitest"
   },
   "dependencies": {
     "@fontsource/alegreya-sans": "^5.3.0",
     "@fontsource/bodoni-moda": "^5.3.0",
     "@fontsource/cormorant-garamond": "^5.3.0",
-    "@fontsource/figtree": "^5.3.0",
     "@fontsource/gfs-didot": "^5.3.0",
     "@fontsource/ibm-plex-mono": "^5.3.0",
     "@fontsource/ibm-plex-sans": "^5.3.0",
     "@fontsource/newsreader": "^5.3.0",
     "@fontsource/oswald": "^5.3.0",
-    "@vitejs/plugin-react": "latest",
     "gsap": "^3.15.1",
     "react": "latest",
     "react-dom": "latest",
     "react-router-dom": "^7.18.5",
-    "three": "^0.187.0",
-    "vite": "latest"
+    "three": "^0.187.0"
   },
   "devDependencies": {
-    "pdf-lib": "^1.17.1"
+    "@axe-core/playwright": "^4.14.1",
+    "@eslint/js": "^10.0.1",
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/react": "^16.3.3",
+    "@vitejs/plugin-react": "^6.4.0",
+    "eslint": "^10.17.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "jsdom": "^29.1.1",
+    "pdf-lib": "^1.17.1",
+    "playwright-core": "^1.66.1",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
   }
 }

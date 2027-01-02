@@ -6,12 +6,92 @@ import PrintRegistrationMarks from '../textures/PrintRegistrationMarks';
 import HalftonePattern from '../textures/HalftonePattern';
 import { assetUrl } from '../utils/assetUrl';
 
+const OFFICIAL_EMAIL = 'fcit@hbtu.ac.in';
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+const CLASSIFICATION_LABELS = {
+  'student-inquiry': 'HBTU Student Inquiry / Questions',
+  'hackathon-partner': 'Hackathon Partnership or Mentorship',
+  'alumni-advisory': 'Alumni Collaboration & Talks',
+  'academic-research': 'Academic Research & Paper Collaboration',
+  other: 'General Department Inquiry',
+};
+
 export function ContactPage() {
-  const [submitted, setSubmitted] = useState(false);
+  const [formData, setFormData] = useState({
+    name: '',
+    email: '',
+    classification: 'student-inquiry',
+    message: '',
+  });
+  const [errors, setErrors] = useState({});
+  const [draftReady, setDraftReady] = useState(false);
+  const [copied, setCopied] = useState(false);
+
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setFormData((prev) => ({ ...prev, [name]: value }));
+    if (errors[name]) {
+      setErrors((prev) => ({ ...prev, [name]: '' }));
+    }
+  };
+
+  const validate = () => {
+    const nextErrors = {};
+    if (formData.name.trim().length < 2) {
+      nextErrors.name = 'Please enter your full name (at least 2 characters).';
+    }
+    if (!EMAIL_REGEX.test(formData.email.trim())) {
+      nextErrors.email = 'Please enter a valid email address.';
+    }
+    if (formData.message.trim().length < 10) {
+      nextErrors.message = 'Please enter a message of at least 10 characters.';
+    }
+    return nextErrors;
+  };
+
+  const buildMailtoHref = () => {
+    const label = CLASSIFICATION_LABELS[formData.classification] || 'General Inquiry';
+    const subject = `[FCIT Inquiry] ${label} — ${formData.name.trim()}`;
+    const body = [
+      `Name: ${formData.name.trim()}`,
+      `Reply-To Email: ${formData.email.trim()}`,
+      `Classification: ${label}`,
+      '',
+      'Message:',
+      formData.message.trim(),
+    ].join('\n');
+
+    return {
+      subject,
+      body,
+      href: `mailto:${OFFICIAL_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`,
+    };
+  };
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    setSubmitted(true);
+    const validationErrors = validate();
+    if (Object.keys(validationErrors).length > 0) {
+      setErrors(validationErrors);
+      return;
+    }
+    setErrors({});
+    setCopied(false);
+    setDraftReady(true);
+    const { href } = buildMailtoHref();
+    window.location.href = href;
+  };
+
+  const handleCopy = async () => {
+    const { subject, body } = buildMailtoHref();
+    const fullText = `To: ${OFFICIAL_EMAIL}\nSubject: ${subject}\n\n${body}`;
+    try {
+      await navigator.clipboard.writeText(fullText);
+      setCopied(true);
+    } catch {
+      setCopied(false);
+    }
   };
 
   const faqs = [
@@ -25,9 +105,11 @@ export function ContactPage() {
     },
     {
       q: 'How can external organizations or alumni propose collaborations?',
-      a: 'Alumni and industry partners can write directly to our official communication channels at fcit@hbtu.ac.in or initiate an inquiry through the form below.',
+      a: 'Alumni and industry partners can write directly to our official communication channels at fcit@hbtu.ac.in or compose an email inquiry using the form below.',
     },
   ];
+
+  const mailtoPayload = draftReady ? buildMailtoHref() : null;
 
   return (
     <div
@@ -59,7 +141,7 @@ export function ContactPage() {
         </div>
 
         {/* Two-Column Grid: Left Dispatch Metadata, Right Inquiry Form */}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '48px', alignItems: 'start', marginBottom: '64px' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '48px', alignItems: 'start', marginBottom: '64px' }}>
           {/* Left Column: Campus Dispatch Details */}
           <div style={{ display: 'flex', flexDirection: 'column', gap: '32px' }}>
             <div className="editorial-card paper-grain" style={{ border: '2px solid var(--border-medium)', padding: '32px', backgroundColor: 'var(--color-warm-ivory)', position: 'relative' }}>
@@ -85,7 +167,12 @@ export function ContactPage() {
               </address>
 
               <div style={{ marginTop: '20px', borderTop: '1px solid var(--border-light)', paddingTop: '16px', display: 'flex', flexDirection: 'column', gap: '8px', fontFamily: 'var(--font-mono)', fontSize: '0.8125rem' }}>
-                <div>OFFICIAL EMAIL: <span style={{ color: 'var(--color-primary-crimson)', fontWeight: 600 }}>fcit@hbtu.ac.in</span></div>
+                <div>
+                  OFFICIAL EMAIL:{' '}
+                  <a href={`mailto:${OFFICIAL_EMAIL}`} style={{ color: 'var(--color-primary-crimson)', fontWeight: 600 }}>
+                    {OFFICIAL_EMAIL}
+                  </a>
+                </div>
                 <div>OFFICE HOURS: <span style={{ color: 'var(--color-ink-graphite)' }}>Mon–Fri, 16:30 – 19:00 IST</span></div>
               </div>
             </div>
@@ -102,7 +189,7 @@ export function ContactPage() {
             </div>
           </div>
 
-          {/* Right Column: Inquiry Form in Warm Ivory */}
+          {/* Right Column: Inquiry Composer in Warm Ivory */}
           <div
             className="editorial-card paper-grain"
             style={{
@@ -112,27 +199,39 @@ export function ContactPage() {
             }}
           >
             <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.75rem', color: 'var(--color-primary-crimson)', letterSpacing: '0.14em', marginBottom: '8px', fontWeight: 600 }}>
-              TRANSMIT DISPATCH
+              EMAIL DISPATCH COMPOSER
             </div>
             <h2 style={{ fontFamily: 'var(--font-serif)', fontSize: '2rem', fontWeight: 400, color: 'var(--color-ink-dark)', marginBottom: '8px' }}>
               Send an inquiry to the council.
             </h2>
             <p style={{ fontSize: '0.875rem', color: 'var(--color-ink-charcoal)', marginBottom: '24px' }}>
-              This form routes your inquiry to the student council and faculty advisory coordinator.
+              This static site does not store form data on a server. Submitting prepares an email addressed to{' '}
+              <a href={`mailto:${OFFICIAL_EMAIL}`} style={{ color: 'var(--color-primary-crimson)', fontWeight: 600 }}>{OFFICIAL_EMAIL}</a>{' '}
+              in your default mail client.
             </p>
 
-            {!submitted ? (
-              <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '22px' }}>
+            {!draftReady ? (
+              <form onSubmit={handleSubmit} noValidate style={{ display: 'flex', flexDirection: 'column', gap: '22px' }}>
                 <div className="editorial-form-group">
                   <input
                     required
                     type="text"
                     id="contact-name"
+                    name="name"
                     className="editorial-input"
+                    value={formData.name}
+                    onChange={handleChange}
+                    aria-invalid={Boolean(errors.name)}
+                    aria-describedby={errors.name ? 'contact-name-error' : undefined}
                     placeholder=" "
                   />
                   <label htmlFor="contact-name" className="editorial-floating-label">YOUR FULL NAME *</label>
                   <span className="editorial-input-underline" aria-hidden="true" />
+                  {errors.name && (
+                    <p id="contact-name-error" role="alert" style={{ color: 'var(--color-primary-crimson)', fontSize: '0.8125rem', marginTop: '6px' }}>
+                      {errors.name}
+                    </p>
+                  )}
                 </div>
 
                 <div className="editorial-form-group">
@@ -140,11 +239,21 @@ export function ContactPage() {
                     required
                     type="email"
                     id="contact-email"
+                    name="email"
                     className="editorial-input"
+                    value={formData.email}
+                    onChange={handleChange}
+                    aria-invalid={Boolean(errors.email)}
+                    aria-describedby={errors.email ? 'contact-email-error' : undefined}
                     placeholder=" "
                   />
                   <label htmlFor="contact-email" className="editorial-floating-label">EMAIL ADDRESS *</label>
                   <span className="editorial-input-underline" aria-hidden="true" />
+                  {errors.email && (
+                    <p id="contact-email-error" role="alert" style={{ color: 'var(--color-primary-crimson)', fontSize: '0.8125rem', marginTop: '6px' }}>
+                      {errors.email}
+                    </p>
+                  )}
                 </div>
 
                 <div className="editorial-form-group" style={{ marginBottom: '18px' }}>
@@ -153,7 +262,10 @@ export function ContactPage() {
                   </label>
                   <select
                     id="contact-class"
+                    name="classification"
                     required
+                    value={formData.classification}
+                    onChange={handleChange}
                     style={{
                       width: '100%',
                       padding: '10px 0',
@@ -163,7 +275,6 @@ export function ContactPage() {
                       color: 'var(--color-dark-navy)',
                       fontFamily: 'var(--font-sans)',
                       fontSize: '0.95rem',
-                      outline: 'none',
                     }}
                   >
                     <option value="student-inquiry">HBTU Student Inquiry / Questions</option>
@@ -180,12 +291,22 @@ export function ContactPage() {
                     required
                     rows="4"
                     id="contact-msg"
+                    name="message"
                     className="editorial-textarea"
+                    value={formData.message}
+                    onChange={handleChange}
+                    aria-invalid={Boolean(errors.message)}
+                    aria-describedby={errors.message ? 'contact-msg-error' : undefined}
                     placeholder=" "
                     style={{ resize: 'vertical' }}
                   />
                   <label htmlFor="contact-msg" className="editorial-floating-label">YOUR MESSAGE *</label>
                   <span className="editorial-input-underline" aria-hidden="true" />
+                  {errors.message && (
+                    <p id="contact-msg-error" role="alert" style={{ color: 'var(--color-primary-crimson)', fontSize: '0.8125rem', marginTop: '6px' }}>
+                      {errors.message}
+                    </p>
+                  )}
                 </div>
 
                 <button
@@ -193,23 +314,35 @@ export function ContactPage() {
                   className="btn-editorial btn-editorial-crimson magnetic"
                   style={{ padding: '14px', width: '100%', marginTop: '8px' }}
                 >
-                  <span>Dispatch Communication</span>
+                  <span>Compose Email to Council</span>
                   <span>↗</span>
                 </button>
               </form>
             ) : (
-              <div style={{ textAlign: 'center', padding: '36px 20px', backgroundColor: 'var(--color-soft-cream)', border: '1px solid var(--color-heritage-gold)' }} role="status">
-                <span style={{ fontSize: '28px', color: 'var(--color-primary-crimson)' }} aria-hidden="true">i</span>
+              <div style={{ textAlign: 'center', padding: '32px 20px', backgroundColor: 'var(--color-soft-cream)', border: '1px solid var(--color-heritage-gold)' }} role="status">
+                <div style={{ marginBottom: '12px' }}>
+                  <Stamp text="EMAIL DRAFT READY" subtext="CLIENT DISPATCH" variant="gold" rotate="0deg" />
+                </div>
                 <h3 style={{ fontFamily: 'var(--font-serif)', fontSize: '1.6rem', marginTop: '10px', color: 'var(--color-ink-dark)' }}>
-                  Online Submission Unavailable
+                  Send via Your Email Client
                 </h3>
-                <p style={{ fontSize: '0.9375rem', color: 'var(--color-ink-charcoal)', marginTop: '8px' }}>
-                  This form is not connected to a live backend or email service yet, so your message was <strong>not</strong> sent or stored. Please email{' '}
-                  <a href="mailto:fcit@hbtu.ac.in" style={{ color: 'var(--color-primary-crimson)', fontWeight: 600 }}>fcit@hbtu.ac.in</a>{' '}
-                  directly to reach the council.
+                <p style={{ fontSize: '0.9375rem', color: 'var(--color-ink-charcoal)', marginTop: '8px', lineHeight: 1.6 }}>
+                  Your inquiry has been formatted for{' '}
+                  <a href={`mailto:${OFFICIAL_EMAIL}`} style={{ color: 'var(--color-primary-crimson)', fontWeight: 600 }}>{OFFICIAL_EMAIL}</a>.
+                  No data was transmitted or stored by this website; please send the email from your mail client to complete delivery.
                 </p>
-                <div style={{ marginTop: '20px' }}>
-                  <Stamp text="DEMO PREVIEW" subtext="NO BACKEND" variant="gold" rotate="0deg" />
+
+                <div style={{ display: 'flex', justifyContent: 'center', gap: '12px', flexWrap: 'wrap', marginTop: '20px' }}>
+                  <a href={mailtoPayload.href} className="btn-editorial btn-editorial-crimson">
+                    <span>Open Email Client</span>
+                    <span>↗</span>
+                  </a>
+                  <button type="button" onClick={handleCopy} className="btn-editorial btn-editorial-outline">
+                    {copied ? 'Copied to Clipboard ✓' : 'Copy Message Text'}
+                  </button>
+                  <button type="button" onClick={() => setDraftReady(false)} className="btn-editorial btn-editorial-dark">
+                    Edit Inquiry
+                  </button>
                 </div>
               </div>
             )}

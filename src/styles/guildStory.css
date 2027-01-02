@@ -118,7 +118,7 @@
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background-image: url('/assets/guilds/texture-microgrid.svg');
+  background-image: var(--guild-microgrid-url);
   background-repeat: repeat;
   opacity: 0.04;
 }
@@ -130,7 +130,7 @@
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background-image: url('/assets/guilds/texture-contour-lines.svg');
+  background-image: var(--guild-contour-url);
   background-repeat: no-repeat;
   background-size: cover;
   opacity: 0.045;

@@ -5,6 +5,9 @@ import Stamp from '../textures/Stamp';
 import PrintRegistrationMarks from '../textures/PrintRegistrationMarks';
 import HalftonePattern from '../textures/HalftonePattern';
 
+const OFFICIAL_EMAIL = 'fcit@hbtu.ac.in';
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
 export function JoinPage() {
   const [formData, setFormData] = useState({
     name: '',
@@ -13,23 +16,95 @@ export function JoinPage() {
     branchYear: '1st-cse',
     domain: 'software-web',
     github: '',
-    experience: 'intermediate',
     statement: '',
   });
 
-  const [submitted, setSubmitted] = useState(false);
-  const [receiptNumber, setReceiptNumber] = useState('');
+  const [errors, setErrors] = useState({});
+  const [draftReady, setDraftReady] = useState(false);
+  const [copied, setCopied] = useState(false);
 
   const handleChange = (e) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
+    const { name, value } = e.target;
+    setFormData((prev) => ({ ...prev, [name]: value }));
+    if (errors[name]) {
+      setErrors((prev) => ({ ...prev, [name]: '' }));
+    }
+  };
+
+  const validate = () => {
+    const nextErrors = {};
+    if (formData.name.trim().length < 2) {
+      nextErrors.name = 'Please enter your full name (at least 2 characters).';
+    }
+    if (!EMAIL_REGEX.test(formData.email.trim())) {
+      nextErrors.email = 'Please enter a valid HBTU or personal email address.';
+    }
+    if (formData.rollNo.trim().length < 3) {
+      nextErrors.rollNo = 'Please enter your HBTU roll number.';
+    }
+    if (formData.github.trim()) {
+      try {
+        const parsed = new URL(formData.github.trim());
+        if (!['http:', 'https:'].includes(parsed.protocol)) {
+          nextErrors.github = 'URL must start with https:// or http://.';
+        }
+      } catch {
+        nextErrors.github = 'Please enter a valid URL (e.g. https://github.com/username).';
+      }
+    }
+    if (formData.statement.trim().length < 15) {
+      nextErrors.statement = 'Please write a short statement of intent (at least 15 characters).';
+    }
+    return nextErrors;
+  };
+
+  const buildMailtoHref = () => {
+    const domainLabel = formData.domain.replace(/-/g, ' ').toUpperCase();
+    const subject = `[FCIT Membership Petition] ${formData.name.trim()} (${formData.rollNo.trim()})`;
+    const body = [
+      `Applicant Name: ${formData.name.trim()}`,
+      `Email: ${formData.email.trim()}`,
+      `Roll Number: ${formData.rollNo.trim()}`,
+      `Academic Cohort & Branch: ${formData.branchYear.toUpperCase()}`,
+      `Primary Domain Circle: ${domainLabel}`,
+      `GitHub / Portfolio: ${formData.github.trim() || 'Not provided'}`,
+      '',
+      'Statement of Intent:',
+      formData.statement.trim(),
+    ].join('\n');
+
+    return {
+      subject,
+      body,
+      href: `mailto:${OFFICIAL_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`,
+    };
   };
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    const generatedId = `FCIT-REG-${Math.floor(100000 + Math.random() * 900000)}`;
-    setReceiptNumber(generatedId);
-    setSubmitted(true);
+    const validationErrors = validate();
+    if (Object.keys(validationErrors).length > 0) {
+      setErrors(validationErrors);
+      return;
+    }
+    setErrors({});
+    setCopied(false);
+    setDraftReady(true);
+    const { href } = buildMailtoHref();
+    window.location.href = href;
   };
+
+  const handleCopy = async () => {
+    const { subject, body } = buildMailtoHref();
+    try {
+      await navigator.clipboard.writeText(`To: ${OFFICIAL_EMAIL}\nSubject: ${subject}\n\n${body}`);
+      setCopied(true);
+    } catch {
+      setCopied(false);
+    }
+  };
+
+  const mailtoPayload = draftReady ? buildMailtoHref() : null;
 
   return (
     <div className="join-page paper-grain" style={{ backgroundColor: 'var(--color-antique-parchment)', minHeight: '100vh' }}>
@@ -38,7 +113,7 @@ export function JoinPage() {
 
         {/* Masthead Header */}
         <div style={{ marginBottom: 'clamp(40px, 6vw, 64px)' }}>
-          <PrintRegistrationMarks folio="ENROLLMENT-COHORT / SESSION 2024-2025" />
+          <PrintRegistrationMarks folio="ENROLLMENT-COHORT / HBTU-KANPUR" />
           <SectionLabel number="11">MEMBERSHIP PETITION</SectionLabel>
 
           <h1
@@ -81,7 +156,7 @@ export function JoinPage() {
           </div>
         </div>
 
-        {/* Application Form or Receipt */}
+        {/* Application Form or Draft Summary */}
         <div
           className="editorial-card paper-grain"
           style={{
@@ -95,16 +170,22 @@ export function JoinPage() {
         >
           <HalftonePattern type="corner" position="br" color="crimson" />
 
-          {!submitted ? (
+          {!draftReady ? (
             <>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '16px', borderBottom: '1px solid var(--border-medium)', paddingBottom: '16px', marginBottom: '32px' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '16px', borderBottom: '1px solid var(--border-medium)', paddingBottom: '16px', marginBottom: '20px' }}>
                 <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.75rem', color: 'var(--color-crimson-red)', letterSpacing: '0.14em', fontWeight: 600 }}>
-                  OFFICIAL PETITION FOR ADMISSION · FORM 2024-C
+                  OFFICIAL PETITION FOR ADMISSION · EMAIL DISPATCH
                 </span>
                 <Stamp text="FCIT ENROLLMENT" subtext="HBTU KANPUR" variant="crimson" rotate="-2deg" />
               </div>
 
-              <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
+              <p style={{ fontSize: '0.875rem', color: 'var(--color-ink-charcoal)', marginBottom: '28px', lineHeight: 1.6 }}>
+                This static site does not store applications on a server. Submitting validates your petition and prepares an email addressed to{' '}
+                <a href={`mailto:${OFFICIAL_EMAIL}`} style={{ color: 'var(--color-primary-crimson)', fontWeight: 600 }}>{OFFICIAL_EMAIL}</a>{' '}
+                for review by the FCIT Council.
+              </p>
+
+              <form onSubmit={handleSubmit} noValidate style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
                 {/* Personal Information */}
                 <div>
                   <h3 style={{ fontFamily: 'var(--font-serif)', fontSize: '1.4rem', fontWeight: 500, color: 'var(--color-carbon-black)', marginBottom: '14px' }}>
@@ -120,10 +201,12 @@ export function JoinPage() {
                         className="editorial-input"
                         value={formData.name}
                         onChange={handleChange}
+                        aria-invalid={Boolean(errors.name)}
                         placeholder=" "
                       />
                       <label htmlFor="join-name" className="editorial-floating-label">FULL NAME *</label>
                       <span className="editorial-input-underline" aria-hidden="true" />
+                      {errors.name && <p role="alert" style={{ color: 'var(--color-primary-crimson)', fontSize: '0.8125rem', marginTop: '6px' }}>{errors.name}</p>}
                     </div>
 
                     <div className="editorial-form-group">
@@ -135,10 +218,12 @@ export function JoinPage() {
                         className="editorial-input"
                         value={formData.email}
                         onChange={handleChange}
+                        aria-invalid={Boolean(errors.email)}
                         placeholder=" "
                       />
                       <label htmlFor="join-email" className="editorial-floating-label">HBTU EMAIL *</label>
                       <span className="editorial-input-underline" aria-hidden="true" />
+                      {errors.email && <p role="alert" style={{ color: 'var(--color-primary-crimson)', fontSize: '0.8125rem', marginTop: '6px' }}>{errors.email}</p>}
                     </div>
 
                     <div className="editorial-form-group">
@@ -150,10 +235,12 @@ export function JoinPage() {
                         className="editorial-input"
                         value={formData.rollNo}
                         onChange={handleChange}
+                        aria-invalid={Boolean(errors.rollNo)}
                         placeholder=" "
                       />
                       <label htmlFor="join-roll" className="editorial-floating-label">ROLL NUMBER *</label>
                       <span className="editorial-input-underline" aria-hidden="true" />
+                      {errors.rollNo && <p role="alert" style={{ color: 'var(--color-primary-crimson)', fontSize: '0.8125rem', marginTop: '6px' }}>{errors.rollNo}</p>}
                     </div>
 
                     <div className="editorial-form-group">
@@ -165,7 +252,7 @@ export function JoinPage() {
                         name="branchYear"
                         value={formData.branchYear}
                         onChange={handleChange}
-                        style={{ width: '100%', padding: '10px 0', border: 'none', borderBottom: '1px solid var(--border-medium)', backgroundColor: 'transparent', color: 'var(--color-dark-navy)', outline: 'none' }}
+                        style={{ width: '100%', padding: '10px 0', border: 'none', borderBottom: '1px solid var(--border-medium)', backgroundColor: 'transparent', color: 'var(--color-dark-navy)' }}
                       >
                         <option value="1st-cse">1st Year · B.Tech CSE</option>
                         <option value="1st-it">1st Year · B.Tech IT</option>
@@ -198,7 +285,7 @@ export function JoinPage() {
                         name="domain"
                         value={formData.domain}
                         onChange={handleChange}
-                        style={{ width: '100%', padding: '10px 0', border: 'none', borderBottom: '1px solid var(--border-medium)', backgroundColor: 'transparent', color: 'var(--color-dark-navy)', outline: 'none' }}
+                        style={{ width: '100%', padding: '10px 0', border: 'none', borderBottom: '1px solid var(--border-medium)', backgroundColor: 'transparent', color: 'var(--color-dark-navy)' }}
                       >
                         <option value="software-web">Software &amp; Web Systems</option>
                         <option value="ai-ml">Artificial Intelligence &amp; ML</option>
@@ -220,10 +307,12 @@ export function JoinPage() {
                         className="editorial-input"
                         value={formData.github}
                         onChange={handleChange}
+                        aria-invalid={Boolean(errors.github)}
                         placeholder=" "
                       />
                       <label htmlFor="join-github" className="editorial-floating-label">GITHUB / PORTFOLIO URL</label>
                       <span className="editorial-input-underline" aria-hidden="true" />
+                      {errors.github && <p role="alert" style={{ color: 'var(--color-primary-crimson)', fontSize: '0.8125rem', marginTop: '6px' }}>{errors.github}</p>}
                     </div>
                   </div>
                 </div>
@@ -241,6 +330,7 @@ export function JoinPage() {
                       className="editorial-textarea"
                       value={formData.statement}
                       onChange={handleChange}
+                      aria-invalid={Boolean(errors.statement)}
                       rows="4"
                       placeholder=" "
                       style={{ resize: 'vertical' }}
@@ -249,6 +339,7 @@ export function JoinPage() {
                       WHY DO YOU WISH TO JOIN FCIT, AND WHAT PROJECT DO YOU HOPE TO BUILD? *
                     </label>
                     <span className="editorial-input-underline" aria-hidden="true" />
+                    {errors.statement && <p role="alert" style={{ color: 'var(--color-primary-crimson)', fontSize: '0.8125rem', marginTop: '6px' }}>{errors.statement}</p>}
                   </div>
                 </div>
 
@@ -257,49 +348,47 @@ export function JoinPage() {
                   className="btn-editorial btn-editorial-crimson magnetic"
                   style={{ padding: '16px', width: '100%', fontSize: '0.875rem', marginTop: '10px' }}
                 >
-                  <span>Submit Membership Application</span>
+                  <span>Prepare Membership Email</span>
                   <span>↗</span>
                 </button>
               </form>
             </>
           ) : (
-            /* Application Receipt View */
-            <div style={{ textAlign: 'center', padding: '20px 0' }}>
-              <div style={{ width: '64px', height: '64px', borderRadius: '50%', backgroundColor: 'var(--color-crimson-red)', color: 'var(--color-warm-ivory)', fontSize: '32px', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 20px' }}>
-                ✓
-              </div>
-
+            /* Honest Petition Draft View (No Fake Receipt) */
+            <div style={{ textAlign: 'center', padding: '20px 0' }} role="status">
               <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.8125rem', color: 'var(--color-crimson-red)', letterSpacing: '0.14em', fontWeight: 600 }}>
-                PETITION RECORDED · {receiptNumber}
+                PETITION DRAFT PREPARED · NOT YET SUBMITTED
               </div>
 
-              <h2 style={{ fontFamily: 'var(--font-serif)', fontSize: '2.5rem', fontWeight: 500, color: 'var(--color-carbon-black)', margin: '10px 0 16px' }}>
-                Welcome, {formData.name || 'Candidate'}.
+              <h2 style={{ fontFamily: 'var(--font-serif)', fontSize: '2.3rem', fontWeight: 500, color: 'var(--color-carbon-black)', margin: '10px 0 16px' }}>
+                Send Petition for {formData.name}
               </h2>
 
-              <p style={{ fontSize: '1.05rem', lineHeight: 1.7, color: 'var(--color-charcoal)', maxWidth: '640px', margin: '0 auto 32px' }}>
-                Your membership petition for the <strong>{formData.domain.replace('-', ' ').toUpperCase()}</strong> circle has been received by the FCIT Executive Council and recorded into the departmental logbook.
+              <p style={{ fontSize: '1rem', lineHeight: 1.7, color: 'var(--color-charcoal)', maxWidth: '640px', margin: '0 auto 28px' }}>
+                This website has no backend database, so your application has <strong>not</strong> been stored or submitted automatically. Send the prepared email to{' '}
+                <a href={`mailto:${OFFICIAL_EMAIL}`} style={{ color: 'var(--color-primary-crimson)', fontWeight: 600 }}>{OFFICIAL_EMAIL}</a>{' '}
+                to submit your petition for the <strong>{formData.domain.replace(/-/g, ' ').toUpperCase()}</strong> circle.
               </p>
 
-              {/* Archival Pass Certificate Card */}
+              {/* Printable Summary Card */}
               <div
                 style={{
                   border: '2px solid var(--color-heritage-gold)',
                   backgroundColor: 'var(--color-antique-parchment)',
                   padding: '24px',
                   maxWidth: '560px',
-                  margin: '0 auto 32px',
+                  margin: '0 auto 28px',
                   textAlign: 'left',
                 }}
               >
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '1px solid var(--border-light)', paddingBottom: '10px', marginBottom: '14px' }}>
                   <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.6875rem', color: 'var(--color-graphite)' }}>
-                    HBTU CSE DEPARTMENT PASS
+                    FCIT PETITION SUMMARY
                   </span>
-                  <Stamp text="PENDING ORIENTATION" subtext="LAB 204" variant="gold" rotate="0deg" />
+                  <Stamp text="DRAFT · EMAIL TO SUBMIT" subtext="LAB 204" variant="gold" rotate="0deg" />
                 </div>
 
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px', fontFamily: 'var(--font-mono)', fontSize: '0.75rem' }}>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '12px', fontFamily: 'var(--font-mono)', fontSize: '0.75rem' }}>
                   <div>
                     <span style={{ color: 'var(--color-graphite)' }}>CANDIDATE:</span><br />
                     <strong style={{ color: 'var(--color-carbon-black)' }}>{formData.name}</strong>
@@ -319,21 +408,24 @@ export function JoinPage() {
                 </div>
               </div>
 
-              <div style={{ display: 'flex', justifyContent: 'center', gap: '16px', flexWrap: 'wrap' }}>
+              <div style={{ display: 'flex', justifyContent: 'center', gap: '12px', flexWrap: 'wrap' }}>
+                <a href={mailtoPayload.href} className="btn-editorial btn-editorial-crimson">
+                  <span>Open Email Client</span>
+                  <span>↗</span>
+                </a>
+                <button type="button" onClick={handleCopy} className="btn-editorial btn-editorial-outline">
+                  {copied ? 'Copied Petition Text ✓' : 'Copy Petition Text'}
+                </button>
+                <button type="button" onClick={() => setDraftReady(false)} className="btn-editorial btn-editorial-outline">
+                  Edit Application
+                </button>
                 <button
                   type="button"
-                  onClick={() => setSubmitted(false)}
-                  className="btn-editorial btn-editorial-outline"
-                >
-                  Submit Another Response
-                </button>
-                <a
-                  href="#print"
-                  onClick={(e) => { e.preventDefault(); window.print(); }}
+                  onClick={() => window.print()}
                   className="btn-editorial btn-editorial-dark"
                 >
-                  Print Admission Slip ⎙
-                </a>
+                  Print Summary ⎙
+                </button>
               </div>
             </div>
           )}

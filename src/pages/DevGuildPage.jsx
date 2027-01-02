@@ -1,6 +1,5 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, Suspense, lazy } from 'react';
 import { Link } from 'react-router-dom';
-import RetroComputer3D from '../components/dev-guild/RetroComputer3D';
 import TerminalHUD from '../components/dev-guild/TerminalHUD';
 import TechnicalDomainsSection from '../components/dev-guild/TechnicalDomainsSection';
 import EngineeringPipelineSection from '../components/dev-guild/EngineeringPipelineSection';
@@ -8,6 +7,8 @@ import GuildBuildsSection from '../components/dev-guild/GuildBuildsSection';
 import DevLeadershipSection from '../components/dev-guild/DevLeadershipSection';
 import '../styles/devGuild.css';
 import { assetUrl } from '../utils/assetUrl';
+
+const RetroComputer3D = lazy(() => import('../components/dev-guild/RetroComputer3D'));
 
 export default function DevGuildPage() {
   const [activeCommand, setActiveCommand] = useState('run guild.exe');
@@ -108,12 +109,20 @@ export default function DevGuildPage() {
           {/* Right Column: 3D Retro CRT Computer Workstation (45–55% width) */}
           <div className="dev-hero-right">
             <div className="retro-computer-stage-container">
-              <RetroComputer3D
-                activeCommand={activeCommand}
-                onSelectCommand={handleCommandSelect}
-                bootState={bootState}
-                onBootComplete={handleBootComplete}
-              />
+              <Suspense
+                fallback={
+                  <div className="computer-3d-loader" style={{ minHeight: '440px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                    <span className="loader-text">LOADING 3D WORKSTATION...</span>
+                  </div>
+                }
+              >
+                <RetroComputer3D
+                  activeCommand={activeCommand}
+                  onSelectCommand={handleCommandSelect}
+                  bootState={bootState}
+                  onBootComplete={handleBootComplete}
+                />
+              </Suspense>
               <div className="stage-caption-pill">
                 <span className="caption-dot" />
                 <span>INTERACTIVE 3D RETRO WORKSTATION · CLICK TO TOGGLE</span>

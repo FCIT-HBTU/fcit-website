@@ -52,12 +52,17 @@ export function RootLayout() {
   return (
     <LightboxContext.Provider value={{ openLightbox, closeLightbox }}>
       <div className="site-wrapper" style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
+        <a href="#main-content" className="skip-to-content">
+          Skip to main content
+        </a>
         <div className="scroll-progress-line" aria-hidden="true" />
         <QuillCursor />
         <TextureOverlay />
         <Navbar />
 
         <main
+          id="main-content"
+          tabIndex={-1}
           key={location.pathname}
           className={`page-route-enter site-main-content ${
             isHomePage

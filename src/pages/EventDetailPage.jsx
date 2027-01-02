@@ -5,10 +5,23 @@ import SectionLabel from '../components/SectionLabel';
 import HalftonePattern from '../textures/HalftonePattern';
 import { events } from '../data/eventsData';
 
+const OFFICIAL_EMAIL = 'fcit@hbtu.ac.in';
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
 export function EventDetailPage() {
   const { slug } = useParams();
   const event = events.find((e) => e.slug === slug);
-  const [registered, setRegistered] = useState(false);
+
+  const [formData, setFormData] = useState({
+    name: '',
+    email: '',
+    branchYear: '1st-cse',
+    github: '',
+  });
+  const [errors, setErrors] = useState({});
+  const [preparedEmails, setPreparedEmails] = useState([]);
+  const [draftReady, setDraftReady] = useState(false);
+  const [copied, setCopied] = useState(false);
 
   if (!event) {
     return (
@@ -22,10 +35,83 @@ export function EventDetailPage() {
     );
   }
 
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setFormData((prev) => ({ ...prev, [name]: value }));
+    if (errors[name]) {
+      setErrors((prev) => ({ ...prev, [name]: '' }));
+    }
+  };
+
+  const validate = () => {
+    const nextErrors = {};
+    const trimmedEmail = formData.email.trim().toLowerCase();
+    if (formData.name.trim().length < 2) {
+      nextErrors.name = 'Please enter your full name (at least 2 characters).';
+    }
+    if (!EMAIL_REGEX.test(trimmedEmail)) {
+      nextErrors.email = 'Please enter a valid email address.';
+    } else if (preparedEmails.includes(trimmedEmail)) {
+      nextErrors.email = 'A registration draft for this email has already been prepared in this session.';
+    }
+    if (formData.github.trim()) {
+      try {
+        const parsed = new URL(formData.github.trim());
+        if (!['http:', 'https:'].includes(parsed.protocol)) {
+          nextErrors.github = 'URL must start with https:// or http://.';
+        }
+      } catch {
+        nextErrors.github = 'Please enter a valid URL (e.g. https://github.com/username).';
+      }
+    }
+    return nextErrors;
+  };
+
+  const buildMailtoHref = () => {
+    const subject = `[FCIT Event Registration] ${event.title} — ${formData.name.trim()}`;
+    const body = [
+      `Event: ${event.title} (${event.date})`,
+      `Venue: ${event.venue}`,
+      '',
+      `Student Name: ${formData.name.trim()}`,
+      `HBTU Email: ${formData.email.trim()}`,
+      `Academic Year & Branch: ${formData.branchYear.toUpperCase()}`,
+      `GitHub / Portfolio: ${formData.github.trim() || 'Not provided'}`,
+    ].join('\n');
+
+    return {
+      subject,
+      body,
+      href: `mailto:${OFFICIAL_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`,
+    };
+  };
+
   const handleRegister = (e) => {
     e.preventDefault();
-    setRegistered(true);
+    const validationErrors = validate();
+    if (Object.keys(validationErrors).length > 0) {
+      setErrors(validationErrors);
+      return;
+    }
+    setErrors({});
+    setCopied(false);
+    setPreparedEmails((prev) => [...prev, formData.email.trim().toLowerCase()]);
+    setDraftReady(true);
+    const { href } = buildMailtoHref();
+    window.location.href = href;
   };
+
+  const handleCopy = async () => {
+    const { subject, body } = buildMailtoHref();
+    try {
+      await navigator.clipboard.writeText(`To: ${OFFICIAL_EMAIL}\nSubject: ${subject}\n\n${body}`);
+      setCopied(true);
+    } catch {
+      setCopied(false);
+    }
+  };
+
+  const mailtoPayload = draftReady ? buildMailtoHref() : null;
 
   return (
     <div className="event-detail-page paper-grain" style={{ backgroundColor: 'var(--color-antique-parchment)', minHeight: '100vh' }}>
@@ -62,7 +148,7 @@ export function EventDetailPage() {
                 textTransform: 'uppercase',
               }}
             >
-              {event.status === 'UPCOMING' ? '● Registration Open' : 'Past Event'}
+              {event.status === 'UPCOMING' ? '● Registration via Email' : 'Past Event'}
             </span>
           </div>
 
@@ -138,7 +224,7 @@ export function EventDetailPage() {
         </div>
 
         {/* Schedule & Mentors Grid */}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '40px', marginBottom: '48px' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '40px', marginBottom: '48px' }}>
           {/* Detailed Schedule Timeline */}
           <div className="editorial-card" style={{ backgroundColor: 'var(--color-warm-ivory)', border: '1px solid var(--border-medium)', padding: '32px' }}>
             <SectionLabel>ITINERARY &amp; PHASES</SectionLabel>
@@ -219,27 +305,55 @@ export function EventDetailPage() {
                 Register for {event.title}
               </h2>
               <p style={{ fontSize: '0.95rem', color: 'var(--color-ink-charcoal)' }}>
-                Admission is open for all current HBTU students. Seats are allocated on a first-come basis.
+                Admission is open for all current HBTU students. Submitting prepares an email registration draft to{' '}
+                <a href={`mailto:${OFFICIAL_EMAIL}`} style={{ color: 'var(--color-primary-crimson)', fontWeight: 600 }}>{OFFICIAL_EMAIL}</a>{' '}
+                (no server-side storage is used).
               </p>
             </div>
 
-            {!registered ? (
-              <form onSubmit={handleRegister} style={{ display: 'flex', flexDirection: 'column', gap: '18px' }}>
+            {!draftReady ? (
+              <form onSubmit={handleRegister} noValidate style={{ display: 'flex', flexDirection: 'column', gap: '18px' }}>
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '16px' }}>
                   <label style={{ display: 'flex', flexDirection: 'column', gap: '6px', fontFamily: 'var(--font-sans)', fontSize: '0.8125rem', color: 'var(--color-ink-dark)', fontWeight: 600 }}>
                     <span>STUDENT FULL NAME *</span>
-                    <input required type="text" placeholder="e.g. Aditi Sharma" style={{ padding: '12px', border: '1px solid var(--border-medium)', backgroundColor: 'var(--color-antique-parchment)' }} />
+                    <input
+                      required
+                      type="text"
+                      name="name"
+                      value={formData.name}
+                      onChange={handleChange}
+                      aria-invalid={Boolean(errors.name)}
+                      placeholder="e.g. Aditi Sharma"
+                      style={{ padding: '12px', border: '1px solid var(--border-medium)', backgroundColor: 'var(--color-antique-parchment)' }}
+                    />
+                    {errors.name && <span role="alert" style={{ color: 'var(--color-primary-crimson)', fontWeight: 400 }}>{errors.name}</span>}
                   </label>
                   <label style={{ display: 'flex', flexDirection: 'column', gap: '6px', fontFamily: 'var(--font-sans)', fontSize: '0.8125rem', color: 'var(--color-ink-dark)', fontWeight: 600 }}>
                     <span>HBTU EMAIL ADDRESS *</span>
-                    <input required type="email" placeholder="rollno@hbtu.ac.in" style={{ padding: '12px', border: '1px solid var(--border-medium)', backgroundColor: 'var(--color-antique-parchment)' }} />
+                    <input
+                      required
+                      type="email"
+                      name="email"
+                      value={formData.email}
+                      onChange={handleChange}
+                      aria-invalid={Boolean(errors.email)}
+                      placeholder="rollno@hbtu.ac.in"
+                      style={{ padding: '12px', border: '1px solid var(--border-medium)', backgroundColor: 'var(--color-antique-parchment)' }}
+                    />
+                    {errors.email && <span role="alert" style={{ color: 'var(--color-primary-crimson)', fontWeight: 400 }}>{errors.email}</span>}
                   </label>
                 </div>
 
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '16px' }}>
                   <label style={{ display: 'flex', flexDirection: 'column', gap: '6px', fontFamily: 'var(--font-sans)', fontSize: '0.8125rem', color: 'var(--color-ink-dark)', fontWeight: 600 }}>
                     <span>ACADEMIC YEAR &amp; BRANCH *</span>
-                    <select required style={{ padding: '12px', border: '1px solid var(--border-medium)', backgroundColor: 'var(--color-antique-parchment)' }}>
+                    <select
+                      required
+                      name="branchYear"
+                      value={formData.branchYear}
+                      onChange={handleChange}
+                      style={{ padding: '12px', border: '1px solid var(--border-medium)', backgroundColor: 'var(--color-antique-parchment)' }}
+                    >
                       <option value="1st-cse">1st Year · CSE</option>
                       <option value="1st-it">1st Year · IT</option>
                       <option value="2nd-cse">2nd Year · CSE</option>
@@ -253,23 +367,46 @@ export function EventDetailPage() {
                   </label>
                   <label style={{ display: 'flex', flexDirection: 'column', gap: '6px', fontFamily: 'var(--font-sans)', fontSize: '0.8125rem', color: 'var(--color-ink-dark)', fontWeight: 600 }}>
                     <span>GITHUB / PORTFOLIO URL</span>
-                    <input type="url" placeholder="https://github.com/username" style={{ padding: '12px', border: '1px solid var(--border-medium)', backgroundColor: 'var(--color-antique-parchment)' }} />
+                    <input
+                      type="url"
+                      name="github"
+                      value={formData.github}
+                      onChange={handleChange}
+                      aria-invalid={Boolean(errors.github)}
+                      placeholder="https://github.com/username"
+                      style={{ padding: '12px', border: '1px solid var(--border-medium)', backgroundColor: 'var(--color-antique-parchment)' }}
+                    />
+                    {errors.github && <span role="alert" style={{ color: 'var(--color-primary-crimson)', fontWeight: 400 }}>{errors.github}</span>}
                   </label>
                 </div>
 
                 <button type="submit" className="btn-editorial btn-editorial-crimson magnetic" style={{ padding: '14px', width: '100%', marginTop: '10px' }}>
-                  <span>Submit Registration</span>
+                  <span>Prepare Registration Email</span>
                   <span>↗</span>
                 </button>
               </form>
             ) : (
               <div style={{ textAlign: 'center', padding: '30px', backgroundColor: 'var(--color-antique-parchment)', border: '1px solid var(--border-medium)' }} role="status">
-                <span style={{ fontSize: '28px', color: 'var(--color-primary-crimson)' }} aria-hidden="true">i</span>
-                <h3 style={{ fontFamily: 'var(--font-serif)', fontSize: '1.6rem', marginTop: '10px', color: 'var(--color-ink-dark)' }}>Registration Not Yet Connected</h3>
-                <p style={{ fontSize: '0.9375rem', color: 'var(--color-ink-charcoal)', marginTop: '8px' }}>
-                  Online registration for {event.title} is not connected to a live backend yet, so your details were <strong>not</strong> submitted or saved. Please watch official notices or email{' '}
-                  <a href="mailto:fcit@hbtu.ac.in" style={{ color: 'var(--color-primary-crimson)', fontWeight: 600 }}>fcit@hbtu.ac.in</a>.
+                <h3 style={{ fontFamily: 'var(--font-serif)', fontSize: '1.6rem', color: 'var(--color-ink-dark)' }}>
+                  Registration Draft Ready (Not Yet Submitted)
+                </h3>
+                <p style={{ fontSize: '0.9375rem', color: 'var(--color-ink-charcoal)', marginTop: '8px', lineHeight: 1.6 }}>
+                  Online registration is not connected to a live server, so your details were <strong>not</strong> saved by this website. Send the prepared email to{' '}
+                  <a href={`mailto:${OFFICIAL_EMAIL}`} style={{ color: 'var(--color-primary-crimson)', fontWeight: 600 }}>{OFFICIAL_EMAIL}</a>{' '}
+                  to request your seat for {event.title}.
                 </p>
+                <div style={{ display: 'flex', justifyContent: 'center', gap: '12px', flexWrap: 'wrap', marginTop: '20px' }}>
+                  <a href={mailtoPayload.href} className="btn-editorial btn-editorial-crimson">
+                    <span>Open Email Client</span>
+                    <span>↗</span>
+                  </a>
+                  <button type="button" onClick={handleCopy} className="btn-editorial btn-editorial-outline">
+                    {copied ? 'Copied Details ✓' : 'Copy Registration Details'}
+                  </button>
+                  <button type="button" onClick={() => setDraftReady(false)} className="btn-editorial btn-editorial-dark">
+                    Edit Details
+                  </button>
+                </div>
               </div>
             )}
           </div>

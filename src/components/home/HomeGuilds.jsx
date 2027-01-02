@@ -413,7 +413,7 @@ export default function HomeGuilds() {
           <Link
             to="/guilds/dev"
             className="home-guilds-explore-btn home-guilds-explore-btn--bottom"
-            aria-label="Navigate to dedicated Working Guilds page"
+            aria-label="Explore all Guilds — Navigate to dedicated Working Guilds page"
           >
             <span>EXPLORE ALL GUILDS</span>
             <span className="btn-arrow" aria-hidden="true">→</span>

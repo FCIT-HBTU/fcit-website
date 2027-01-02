@@ -252,6 +252,28 @@ export default function RetroComputer3D({
     const container = mountRef.current;
     if (!container) return;
 
+    // Graceful WebGL availability check
+    let hasWebGL;
+    try {
+      const testCanvas = document.createElement('canvas');
+      hasWebGL = Boolean(
+        window.WebGLRenderingContext &&
+        (testCanvas.getContext('webgl2') || testCanvas.getContext('webgl'))
+      );
+    } catch {
+      hasWebGL = false;
+    }
+
+    if (!hasWebGL) {
+      setLoadError('WebGL is not supported on this device.');
+      setLoading(false);
+      return;
+    }
+
+    const prefersReducedMotion =
+      typeof window !== 'undefined' &&
+      window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches;
+
     const width = container.clientWidth || 600;
     const height = container.clientHeight || 520;
 
@@ -265,11 +287,18 @@ export default function RetroComputer3D({
     camera.lookAt(0, 0.01, 0);
 
     // 3. Renderer
-    const renderer = new THREE.WebGLRenderer({
-      antialias: true,
-      alpha: true,
-      powerPreference: 'high-performance',
-    });
+    let renderer;
+    try {
+      renderer = new THREE.WebGLRenderer({
+        antialias: true,
+        alpha: true,
+        powerPreference: 'high-performance',
+      });
+    } catch (err) {
+      setLoadError(err?.message || 'Unable to initialize WebGL renderer.');
+      setLoading(false);
+      return;
+    }
     renderer.setSize(width, height);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -399,7 +428,7 @@ export default function RetroComputer3D({
       lastTime = time;
 
       const model = threeRef.current.computerModel;
-      if (model) {
+      if (model && !prefersReducedMotion) {
         // Smooth lerp towards mouse parallax target
         const targetY = -0.32 + threeRef.current.mouseTargetX;
         const targetX = 0.04 - threeRef.current.mouseTargetY;
@@ -440,6 +469,20 @@ export default function RetroComputer3D({
       container.removeEventListener('mouseleave', handleMouseLeave);
       ro.disconnect();
       io.disconnect();
+
+      scene.traverse((obj) => {
+        if (obj.geometry) {
+          obj.geometry.dispose();
+        }
+        if (obj.material) {
+          const materials = Array.isArray(obj.material) ? obj.material : [obj.material];
+          materials.forEach((mat) => {
+            if (mat && typeof mat.dispose === 'function') {
+              mat.dispose();
+            }
+          });
+        }
+      });
 
       if (renderer.domElement && container.contains(renderer.domElement)) {
         container.removeChild(renderer.domElement);

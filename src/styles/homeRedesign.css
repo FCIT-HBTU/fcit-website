@@ -364,7 +364,7 @@
   font-family: var(--font-mono-editorial);
   font-size: 0.6875rem;
   letter-spacing: 0.14em;
-  color: #8C6A2E;
+  color: #72531D;
   text-transform: uppercase;
 }
 
@@ -490,7 +490,7 @@
   font-weight: 700;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: #8C6A2E;
+  color: #72531D;
   margin-bottom: 14px;
 }
 
@@ -532,7 +532,7 @@
   font-size: 0.6875rem;
   font-weight: 600;
   letter-spacing: 0.16em;
-  color: #8C6A2E;
+  color: #72531D;
 }
 
 .home-about-demo-indicator {
@@ -609,7 +609,7 @@
   font-family: var(--font-mono-editorial);
   font-size: 0.6875rem;
   letter-spacing: 0.14em;
-  color: #8C6A2E;
+  color: #72531D;
   margin-bottom: 10px;
   text-transform: uppercase;
 }
@@ -746,7 +746,7 @@
   font-size: 0.6875rem;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: #8C6A2E;
+  color: #72531D;
   margin-bottom: 20px;
 }
 
@@ -966,7 +966,7 @@
 
 .home-status-tag.expanding {
   background: rgba(214, 179, 63, 0.2);
-  color: #8C6A2E;
+  color: #72531D;
 }
 
 .home-what-title {
@@ -997,7 +997,7 @@
   font-weight: 700;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: #8C6A2E;
+  color: #72531D;
   display: block;
   margin-bottom: 10px;
 }
@@ -1106,7 +1106,7 @@
 
 .home-project-tab-num {
   font-weight: 600;
-  color: #8C6A2E;
+  color: #72531D;
 }
 
 .home-project-slider-controls {
@@ -1265,7 +1265,7 @@
   letter-spacing: 0.16em;
   text-transform: uppercase;
   background: rgba(214, 179, 63, 0.2);
-  color: #8C6A2E;
+  color: #72531D;
   padding: 4px 10px;
 }
 
@@ -1289,7 +1289,7 @@
   font-family: var(--font-body-editorial);
   font-size: 1.05rem;
   font-weight: 400;
-  color: #8C6A2E;
+  color: #72531D;
   margin: 0 0 18px 0;
   line-height: 1.45;
 }
@@ -1565,7 +1565,7 @@
   font-size: 0.625rem;
   font-weight: 700;
   letter-spacing: 0.18em;
-  color: #8C6A2E;
+  color: #72531D;
   text-transform: uppercase;
 }
 
@@ -1597,7 +1597,7 @@
 .home-reserved-notice {
   font-family: var(--font-mono-editorial);
   font-size: 0.625rem;
-  color: #8C6A2E;
+  color: #72531D;
   text-transform: uppercase;
   letter-spacing: 0.12em;
 }
@@ -1653,7 +1653,7 @@
   font-weight: 700;
   letter-spacing: 0.18em;
   background: rgba(214, 179, 63, 0.2);
-  color: #8C6A2E;
+  color: #72531D;
   padding: 4px 10px;
 }
 
@@ -1726,7 +1726,7 @@
 }
 
 .home-verified-stamp {
-  color: #8C6A2E;
+  color: #72531D;
   font-weight: 600;
   letter-spacing: 0.12em;
 }
@@ -2397,7 +2397,7 @@
   font-family: var(--font-mono-editorial);
   font-size: 0.5625rem;
   letter-spacing: 0.14em;
-  color: #8C6A2E;
+  color: #72531D;
   text-transform: uppercase;
 }
 
@@ -2479,7 +2479,7 @@
 }
 
 .fcit-repo-identity {
-  color: #8C6A2E;
+  color: #72531D;
   font-weight: 700;
   letter-spacing: 0.16em;
 }
@@ -2606,7 +2606,7 @@
   font-family: var(--font-mono-editorial);
   font-size: 0.72rem;
   letter-spacing: 0.1em;
-  color: #8C6A2E;
+  color: #72531D;
   opacity: 0.85;
 }
 
@@ -2650,7 +2650,7 @@
   font-size: 0.65625rem;
   font-weight: 600;
   letter-spacing: 0.12em;
-  color: #8C6A2E;
+  color: #72531D;
   text-transform: uppercase;
 }
 
@@ -2677,7 +2677,7 @@
 }
 
 .fcit-repo-time-label {
-  color: #8C6A2E;
+  color: #72531D;
   font-weight: 600;
 }
 
@@ -2733,7 +2733,7 @@
 }
 
 .fcit-repo-spec-key {
-  color: #8C6A2E;
+  color: #72531D;
   font-weight: 600;
 }
 
@@ -2872,7 +2872,7 @@
   font-family: var(--font-mono-editorial);
   font-size: 0.65625rem;
   letter-spacing: 0.12em;
-  color: #8C6A2E;
+  color: #72531D;
   text-transform: uppercase;
 }
 
@@ -2964,7 +2964,7 @@
   position: absolute;
   left: 14px;
   font-size: 1.1rem;
-  color: #8C6A2E;
+  color: #72531D;
   pointer-events: none;
 }
 
@@ -3016,7 +3016,7 @@
   font-size: 0.65625rem;
   font-weight: 700;
   letter-spacing: 0.14em;
-  color: #8C6A2E;
+  color: #72531D;
 }
 
 .fcit-archive-pills {
@@ -3066,7 +3066,7 @@
   font-size: 0.65625rem;
   font-weight: 700;
   letter-spacing: 0.12em;
-  color: #8C6A2E;
+  color: #72531D;
 }
 
 .fcit-archive-select {
@@ -3123,7 +3123,7 @@
   font-weight: 500;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: #8C6A2E;
+  color: #72531D;
   white-space: nowrap;
 }
 
@@ -3208,7 +3208,7 @@
   font-family: var(--font-mono-editorial);
   font-size: 0.75rem;
   letter-spacing: 0.1em;
-  color: #8C6A2E;
+  color: #72531D;
 }
 
 .fcit-archive-card-main {
@@ -3240,7 +3240,7 @@
   font-family: var(--font-mono-editorial);
   font-size: 0.65625rem;
   font-weight: 600;
-  color: #8C6A2E;
+  color: #72531D;
   letter-spacing: 0.1em;
 }
 
@@ -3371,7 +3371,7 @@
   font-size: 0.85rem;
   font-weight: 700;
   letter-spacing: 0.14em;
-  color: #8C6A2E;
+  color: #72531D;
   margin-bottom: 12px;
 }
 
@@ -3471,7 +3471,7 @@
   font-size: 0.6875rem;
   letter-spacing: 0.16em;
   font-weight: 600;
-  color: #8C6A2E;
+  color: #72531D;
   text-transform: uppercase;
 }
 
@@ -3499,7 +3499,7 @@
   font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.14em;
-  color: #8C6A2E;
+  color: #72531D;
 }
 
 .home-manifesto-text {
@@ -3591,7 +3591,7 @@
   display: block;
   font-family: var(--font-mono-editorial);
   font-size: 0.75rem;
-  color: #8C6A2E;
+  color: #72531D;
   margin-bottom: 18px;
 }
 
@@ -3630,7 +3630,7 @@
 }
 
 .home-fe-notice-icon {
-  color: #8C6A2E;
+  color: #72531D;
   font-weight: 700;
   font-size: 0.875rem;
 }
