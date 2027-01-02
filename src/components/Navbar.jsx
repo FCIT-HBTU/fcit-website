@@ -256,9 +256,9 @@ export function Navbar() {
       >
         <div className="section-shell header-container">
           {/* Brand Logo & Editorial Wordmark */}
-          <Link to="/" className="brand-editorial" aria-label="FCIT Homepage">
+          <Link to="/" className="brand-editorial" aria-label="FCIT HBTU Kanpur Homepage">
             <img
-              src={assetUrl('/images/fcit-logo-circle.png')}
+              src={assetUrl('/images/fcit-logo-circle-512.png')}
               alt="FCIT Crest Logo"
               className="brand-editorial-logo"
               width="48"

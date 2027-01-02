@@ -174,7 +174,7 @@ export function WelcomeIntro({ onComplete }) {
         {/* Genuine Circular FCIT Logo Mark */}
         <div className="welcome-logo-circle-wrapper">
           <img
-            src={assetUrl('/images/fcit-logo-circle.png')}
+            src={assetUrl('/images/fcit-logo-circle-512.png')}
             alt="FCIT Circular Crest Emblem"
             className="welcome-logo-circle-img"
             width="150"

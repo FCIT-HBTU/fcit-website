@@ -31,7 +31,7 @@ export const galleryItems = [
     tone: 'duotone-crimson',
     aspect: 'aspect-tall',
     caption: 'During the 36-hour sprint, student teams huddled across desks littered with breadboards, terminal tabs, and whiteboards covered in state diagrams.',
-    archivalNote: 'Archival Plate No. 02 — Replace with real candid photography of FCIT hackathon sprint.',
+    archivalNote: 'Archival Plate No. 02 — Editorial screen-print illustration depicting FCIT build night.',
   },
   {
     id: 'gal-03',
@@ -47,7 +47,7 @@ export const galleryItems = [
     tone: 'monochrome',
     aspect: 'aspect-square',
     caption: 'Students probe SPI signals and UART packets on custom ESP32 mesh nodes, analyzing transmission wave timing on digital storage oscilloscopes.',
-    archivalNote: 'Archival Plate No. 03 — Replace with authentic photograph of students in the CSE hardware lab.',
+    archivalNote: 'Archival Plate No. 03 — Editorial vector plate representing embedded systems & hardware diagnostics.',
   },
   {
     id: 'gal-04',
@@ -63,7 +63,7 @@ export const galleryItems = [
     tone: 'duotone-crimson',
     aspect: 'aspect-wide',
     caption: 'The moment a junior contributor watches their first upstream patch get reviewed and merged into a global repository with green CI checks.',
-    archivalNote: 'Archival Plate No. 04 — Replace with community sprint group photograph.',
+    archivalNote: 'Archival Plate No. 04 — Editorial graphic celebrating open-source contributions at FCIT.',
   },
   {
     id: 'gal-06',
@@ -79,7 +79,7 @@ export const galleryItems = [
     tone: 'monochrome',
     aspect: 'aspect-tall',
     caption: 'Undergraduate students and faculty debate the nuances of linearizable consistency vs eventual consistency in high-throughput database engines.',
-    archivalNote: 'Archival Plate No. 06 — Replace with authentic seminar hall audience photograph.',
+    archivalNote: 'Archival Plate No. 06 — Editorial architectural illustration of department colloquia.',
   },
   {
     id: 'gal-07',
@@ -95,7 +95,7 @@ export const galleryItems = [
     tone: 'duotone-crimson',
     aspect: 'aspect-square',
     caption: 'Exploring tactile print aesthetic: ink misregistration, halftone dot matrices, and physical paper fibers brought to responsive web systems.',
-    archivalNote: 'Archival Plate No. 07 — Replace with FCIT event poster print photograph.',
+    archivalNote: 'Archival Plate No. 07 — Editorial screen-print composition from the creative tech studio.',
   },
   {
     id: 'gal-08',
@@ -111,6 +111,6 @@ export const galleryItems = [
     tone: 'duotone-gold',
     aspect: 'aspect-wide',
     caption: 'Balloons float above workstation terminals as contest clocks tick down, with teams submitting final binary-search heuristics.',
-    archivalNote: 'Archival Plate No. 08 — Replace with authentic ICPC/Codeforces contest photo.',
+    archivalNote: 'Archival Plate No. 08 — Editorial plate commemorating AlgoCrew competitive programming contests.',
   },
 ];

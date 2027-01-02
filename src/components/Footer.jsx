@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import PrintRegistrationMarks from '../textures/PrintRegistrationMarks';
 import Stamp from '../textures/Stamp';
@@ -12,6 +12,17 @@ export function Footer() {
     setModalContent({ title, body });
   };
 
+  useEffect(() => {
+    if (!modalContent) return undefined;
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        setModalContent(null);
+      }
+    };
+    document.addEventListener('keydown', onKeyDown);
+    return () => document.removeEventListener('keydown', onKeyDown);
+  }, [modalContent]);
+
   return (
     <footer className="site-footer section-padding paper-grain" style={{ backgroundColor: 'var(--bg-footer, #222120)', color: 'var(--color-warm-ivory)' }}>
       <div className="section-shell">
@@ -21,7 +32,7 @@ export function Footer() {
             <div className="footer-logo-row">
               <div style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}>
                 <img
-                  src={assetUrl('/images/fcit-logo-circle.png')}
+                  src={assetUrl('/images/fcit-logo-circle-512.png')}
                   alt="FCIT Crest"
                   width="52"
                   height="52"
@@ -164,6 +175,7 @@ export function Footer() {
             className="lightbox-dialog paper-grain"
             role="dialog"
             aria-modal="true"
+            aria-labelledby="legal-modal-title"
             onClick={(e) => e.stopPropagation()}
             style={{ maxWidth: '640px', backgroundColor: 'var(--color-warm-ivory)', border: '2px solid var(--color-heritage-gold)' }}
           >
@@ -173,13 +185,14 @@ export function Footer() {
               </span>
               <button
                 type="button"
+                aria-label="Close legal dialog"
                 onClick={() => setModalContent(null)}
                 style={{ width: '30px', height: '30px', border: '1px solid var(--border-medium)', fontSize: '20px', cursor: 'var(--cursor-pointer)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
               >
                 ×
               </button>
             </div>
-            <h2 style={{ fontFamily: 'var(--font-serif)', fontSize: '1.8rem', color: 'var(--color-ink-dark)', marginBottom: '12px' }}>
+            <h2 id="legal-modal-title" style={{ fontFamily: 'var(--font-serif)', fontSize: '1.8rem', color: 'var(--color-ink-dark)', marginBottom: '12px' }}>
               {modalContent.title}
             </h2>
             <p style={{ fontSize: '1rem', lineHeight: 1.7, color: 'var(--color-ink-charcoal)', marginBottom: '24px' }}>
