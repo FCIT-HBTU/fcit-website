@@ -1,9 +1,12 @@
+import path from 'node:path';
+import os from 'node:os';
 import { spawn } from 'node:child_process';
 import http from 'node:http';
 import fs from 'node:fs';
 
 const CHROME = 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
-const ARTIFACTS_DIR = 'C:/Users/Vansh Baraswal/.gemini/antigravity/brain/26e535b7-8a3d-45e7-a622-288844d73456';
+const ARTIFACTS_DIR = path.join(os.tmpdir(), 'fcit-website-artifacts');
+fs.mkdirSync(ARTIFACTS_DIR, { recursive: true });
 const PORT = 9298;
 
 function delay(ms) {
@@ -14,7 +17,7 @@ const cp = spawn(CHROME, [
   '--remote-debugging-port=' + PORT,
   '--headless=new',
   '--window-size=1536,864',
-  '--user-data-dir=' + (process.env.TEMP || 'C:/temp') + '/ch-verify-' + Date.now(),
+  '--user-data-dir=' + os.tmpdir() + '/ch-verify-' + Date.now(),
 ]);
 
 setTimeout(async () => {

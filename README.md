@@ -1,84 +1,57 @@
-# FCIT — Editorial Website Starter
+# FCIT — Fraternity of Computer Science & IT Website
 
-A lightweight React + Vite frontend concept for the Fraternity of Computer Science & IT (FCIT), HBTU Kanpur.
+Official frontend web platform for the **Fraternity of Computer Science & IT (FCIT)** at **Harcourt Butler Technical University (HBTU), Kanpur**.
 
-The project is built around the FCIT gold / navy / ivory palette and uses locally stored SVG demo artwork. It contains no WebGL, Three.js, canvas rendering, video backgrounds or 3D transforms.
+The site features an editorial visual identity, dedicated Working Guild pages (Dev's Guild, Intelligence Guild, AlgoCrew, Fusion X), an interactive 3D Dev Lab workstation, team directory, projects, events, announcements, publications, achievements, and gallery.
 
-## Run locally
+## Technologies Used
 
-Requirements: Node.js 18+ and npm.
+- **React** + **Vite** (ES modules)
+- **React Router DOM v7** (client-side SPA routing)
+- **GSAP + ScrollTrigger** (editorial scroll reveals and hero/section choreography)
+- **Three.js** (`GLTFLoader` interactive 3D retro CRT workstation in `/guilds/dev-lab`)
+- **Self-hosted `@fontsource/*` fonts** (no external Google Fonts runtime dependency)
+- **GitHub Pages** CI/CD deployment (`.github/workflows/deploy.yml`)
+
+## Prerequisites
+
+- **Node.js** 18+ (20 recommended)
+- **npm** 9+
+
+## Getting Started
 
 ```bash
+# 1. Install dependencies
 npm install
+
+# 2. Start the local development server
 npm run dev
 ```
 
-Create a production build:
+Open `http://localhost:5173/` in your browser.
+
+## Production Build & Preview
 
 ```bash
+# Build production bundle into dist/
 npm run build
+
+# Preview production build locally under /fcit-website/
 npm run preview
 ```
 
-## Animation inventory
+The `postbuild` script automatically copies `dist/index.html` to `dist/404.html` and creates `dist/.nojekyll` so SPA routing works on GitHub Pages.
 
-All effects are implemented with CSS and a small amount of native JavaScript / React. No animation package is required.
+## Deployment
 
-- **Custom pointer:** small gold dot, following ring and soft pointer halo on fine-pointer devices.
-- **Magnetic buttons:** restrained 2D pointer displacement on primary calls to action.
-- **Scroll progress:** thin gold progress line at the top of the viewport.
-- **Scroll reveal:** IntersectionObserver-based fade / vertical reveal for content sections.
-- **Hero text reveal:** staggered title-line entrance using CSS keyframes.
-- **Hero artwork reveal:** clipped image entrance.
-- **Subtle parallax:** small vertical image movement while scrolling on larger screens.
-- **Marquee:** lightweight CSS-only horizontal message strip.
-- **Image hover:** restrained 2D zoom and saturation change.
-- **Navigation:** sticky header, current-section state and mobile drawer transition.
-- **Gallery lightbox:** click a gallery image to view it larger; close with Escape or the close button.
-- **Join dialog:** accessible frontend demo form with client-side required-field validation.
+Pushing to the `main` branch automatically triggers **Deploy to GitHub Pages** (`.github/workflows/deploy.yml`), which builds `./dist` with Vite's production base path (`/fcit-website/`) and deploys it to GitHub Pages.
 
-The site respects `prefers-reduced-motion`; custom cursor effects and parallax are disabled on touch-sized layouts.
+## Documentation
 
-## Demo content and replacement guide
+Start with [`docs/README.md`](./docs/README.md) for guides tailored to new FCIT contributors:
 
-The artwork in `public/images/` is intentionally illustrative SVG, not official FCIT photography. Replace it with approved FCIT / HBTU images before publishing.
-
-| File | Intended replacement |
-|---|---|
-| `fcit-logo.webp` | Optimized display copy of the supplied FCIT logo |
-| `fcit-logo.png` | Original supplied logo; used as the favicon source |
-| `campus-architecture.svg` | Real HBTU campus / FCIT space photograph |
-| `campus-gallery.svg` | Real campus or event photograph |
-| `project-gridsage.svg` | Actual project screenshot / demo thumbnail |
-| `open-source.svg` | Actual open-source / software project visual |
-| `hackathon-night.svg` | Actual hackathon or build-night photograph |
-| `workshop-lab.svg` | Actual workshop / lab photograph |
-
-Project and event entries in `src/data.js` are explicitly marked as demo content. Replace titles, descriptions, dates, technologies, contributors and URLs with verified details. Do not publish invented achievements, member profiles or statistics.
-
-The supplied FCIT logo is included as the original PNG and an optimized WebP display copy (about 39 KB).
-
-## Main files
-
-- `src/App.jsx` — page sections, navigation, dialog and gallery interactions.
-- `src/data.js` — editable demo project / event / activity data.
-- `src/styles.css` — brand styles, responsive layouts and animations.
-- `index.html` — document metadata and font loading.
-- `vite.config.js` — Vite React plugin configuration.
-
-## Before deployment
-
-1. Replace all demo SVG artwork with genuine, licensed FCIT photographs / screenshots.
-2. Replace demo project and event copy with verified information.
-3. Connect the Join form to an approved backend. The current form intentionally does **not** send or store data.
-4. Add FCIT's official contact email, social profile URLs, privacy policy and terms.
-5. Test on actual Android devices and slow mobile connections.
-6. Run Lighthouse / PageSpeed against the deployed production build and inspect image / font transfer sizes.
-
-## Performance notes
-
-- No WebGL, Three.js, video backgrounds or animation libraries.
-- CSS transforms / opacity are used for most motion.
-- Reveal effects use IntersectionObserver instead of continuous scroll calculations.
-- The only continuous scroll work updates the progress indicator and a subtle desktop-only parallax value.
-- Google Fonts are loaded with `display=swap` by the stylesheet URL. For stricter data budgets, download only the used WOFF2 subsets, self-host them and remove the Google Fonts links in `index.html`.
+- [`docs/PROJECT_STRUCTURE.md`](./docs/PROJECT_STRUCTURE.md) — folder guide & where to edit common sections
+- [`docs/DEVELOPMENT_GUIDE.md`](./docs/DEVELOPMENT_GUIDE.md) — step-by-step local workflow
+- [`docs/ASSET_GUIDE.md`](./docs/ASSET_GUIDE.md) — storing and referencing images, models, cursors & notices
+- [`docs/DEPLOYMENT.md`](./docs/DEPLOYMENT.md) — GitHub Pages setup and base path notes
+- [`docs/reports/`](./docs/reports/) — audit, cleanup, and inspection reports

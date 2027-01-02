@@ -1,8 +1,8 @@
-# Asset Cleanup Report — FCIT Website
+# Asset Cleanup Report â€” FCIT Website
 
-- **Active Project Path:** `E:\qq - Copy\fcit_site`
+- **Active Project Path:** `<project-root>`
 - **Audit Date:** 2027-01-01
-- **Safe Cleanup Method:** Inventory + SHA-256 → Baseline build & live browser test → Quarantine outside project (`E:\qq - Copy\scratch\quarantine_unused_assets`) → Post-cleanup build & live browser regression test → Permanent deletion of quarantine and newly empty directories.
+- **Safe Cleanup Method:** Inventory + SHA-256 â†’ Baseline build & live browser test â†’ Quarantine outside project (`<external-quarantine-dir>`) â†’ Post-cleanup build & live browser regression test â†’ Permanent deletion of quarantine and newly empty directories.
 
 ## 1. Summary Metrics
 
@@ -100,8 +100,8 @@ Per the conservative retention policy, the following 3 unreferenced files were *
 | Metric | Baseline | Post-Cleanup | Delta |
 |---|---:|---:|---:|
 | Build status | Pass (1.10s) | Pass (1.71s) | No errors |
-| `dist/` file count | 299 | 243 | −56 files |
-| `dist/` total size | 28,748,003 bytes (27.42 MB) | 11,574,241 bytes (11.04 MB) | **−17,173,762 bytes (−16.38 MB / −59.7%)** |
+| `dist/` file count | 299 | 243 | âˆ’56 files |
+| `dist/` total size | 28,748,003 bytes (27.42 MB) | 11,574,241 bytes (11.04 MB) | **âˆ’17,173,762 bytes (âˆ’16.38 MB / âˆ’59.7%)** |
 | Main JS bundle (`index-DnHcYszu.js`) | 1,373.54 kB (gzip 382.82 kB) | 1,373.54 kB (gzip 382.82 kB) | Identical |
 | Main CSS bundle (`index-DLE8LxNs.css`) | 310.72 kB (gzip 52.52 kB) | 310.72 kB (gzip 52.52 kB) | Identical |
 
@@ -112,7 +112,7 @@ Tested against the live Vite dev server at `http://localhost:5173/`.
 - **HTTP 200 verified** before and after cleanup across all 16 primary routes: `/`, `/about`, `/activities`, `/events`, `/projects`, `/achievements`, `/publications`, `/guilds/dev`, `/guilds/dev-lab`, `/guilds/intelligence`, `/guilds/algocrew`, `/guilds/fusion-x`, `/team`, `/gallery`, `/announcements`, `/contact`.
 - **Baseline headless browser inspection** (`1280x800`, plus `390x844` mobile on `/` and `/guilds/dev`):
   - All 15 inspected routes rendered expected content with **0 console errors** and **0 failed network requests**.
-  - `/guilds/dev-lab`: `retro_computer.glb` returned HTTP 200 and rendered cleanly inside the 538×440 WebGL canvas; terminal commands (`init systems`, `help`, `REBOOT CRT`) worked.
+  - `/guilds/dev-lab`: `retro_computer.glb` returned HTTP 200 and rendered cleanly inside the 538Ã—440 WebGL canvas; terminal commands (`init systems`, `help`, `REBOOT CRT`) worked.
   - `/team`: all 67 non-empty-`src` member portraits/crests loaded with non-zero bounding boxes; member modal opened cleanly.
   - Mobile `390x844`: zero page-level horizontal overflow on `/` and `/guilds/dev`.
 - **Post-cleanup headless browser regression check** (hard reload + full scroll on `/`, `/guilds/dev`, `/guilds/dev-lab`, `/guilds/intelligence`, `/guilds/algocrew`, `/guilds/fusion-x`, `/team`, `/announcements`):

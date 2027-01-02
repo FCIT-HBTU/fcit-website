@@ -6,7 +6,7 @@ import { fileURLToPath } from 'url';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-const noticesDir = path.resolve(__dirname, '../public/documents/notices');
+const noticesDir = path.resolve(__dirname, '../../public/documents/notices');
 if (!fs.existsSync(noticesDir)) {
   fs.mkdirSync(noticesDir, { recursive: true });
 }
@@ -18,7 +18,7 @@ const documents = [
     refNo: 'HBTU/CSE/FCIT/2025/CIR-01',
     date: '15 March 2025',
     category: 'OFFICIAL NOTICE // MEMBERSHIP SELECTION',
-    title: 'FCIT Annual Membership Selection Notice · 2025–2026',
+    title: 'FCIT Annual Membership Selection Notice Â· 2025â€“2026',
     summary: 'Annual induction protocol for eligible undergraduate candidates into FCIT Working Guilds (Dev\'s Guild, Intelligence Guild, AlgoCrew, Fusion X).',
     sections: [
       {
@@ -87,7 +87,7 @@ const documents = [
       },
       {
         heading: '3. KEYNOTE ADDRESSES',
-        body: 'Session 01: "Designing Resilient Distributed State with eBPF" — 10:30 AM.\nSession 02: "RFC Mechanics and Consensus in Modern Compiler Frameworks" — 02:00 PM.'
+        body: 'Session 01: "Designing Resilient Distributed State with eBPF" â€” 10:30 AM.\nSession 02: "RFC Mechanics and Consensus in Modern Compiler Frameworks" â€” 02:00 PM.'
       },
       {
         heading: '4. ADMISSION & ACCESS PROTOCOL',
@@ -199,7 +199,7 @@ async function createNoticePdf(docData) {
   let currentY = height - 68;
 
   // Header Typography
-  page.drawText('HARCOURT BUTLER TECHNICAL UNIVERSITY · KANPUR', {
+  page.drawText('HARCOURT BUTLER TECHNICAL UNIVERSITY Â· KANPUR', {
     x: 36,
     y: currentY,
     size: 9,
@@ -390,7 +390,7 @@ async function createNoticePdf(docData) {
     color: gold,
   });
 
-  page.drawText(`FCIT OFFICIAL NOTICE REPOSITORY · ${docData.docId} · CONFIDENTIALITY: PUBLIC CIRCULAR`, {
+  page.drawText(`FCIT OFFICIAL NOTICE REPOSITORY Â· ${docData.docId} Â· CONFIDENTIALITY: PUBLIC CIRCULAR`, {
     x: 36,
     y: 18,
     size: 6.5,

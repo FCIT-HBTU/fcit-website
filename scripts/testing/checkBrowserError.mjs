@@ -1,3 +1,4 @@
+import os from 'node:os';
 import { spawn } from 'node:child_process';
 import http from 'node:http';
 
@@ -7,7 +8,7 @@ const PORT = 9302;
 const cp = spawn(CHROME, [
   '--remote-debugging-port=' + PORT,
   '--headless=new',
-  '--user-data-dir=' + (process.env.TEMP || 'C:/temp') + '/ch-err-' + Date.now(),
+  '--user-data-dir=' + os.tmpdir() + '/ch-err-' + Date.now(),
 ]);
 
 setTimeout(async () => {
